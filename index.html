@@ -1,0 +1,205 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>index | YiDocs - 文档生成工具</title>
+        <meta name="description" content="一个轻量级、高效的静态文档生成工具，类似VuePress但更简单">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- 代码高亮样式 -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github-dark.min.css">
+    </head>
+    <body>
+        <div class="container">
+            <!-- 侧边栏 -->
+            <aside class="sidebar" id="sidebar">
+                <div class="logo">
+                    <h1>YiDocs - 文档生成工具</h1>
+                    <p>一个轻量级、高效的静态文档生成工具，类似VuePress但更简单</p>
+                </div>
+                
+                <!-- 导航菜单 -->
+                <nav class="nav-menu">
+                    
+    <ul class="nav-list">
+      
+        <li class="nav-item">
+          <a href="/index.html" class="nav-link active">首页</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/index.html" class="nav-link ">指南</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/api/index.html" class="nav-link ">API</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/about" class="nav-link ">关于</a>
+        </li>
+        
+    </ul>
+  
+                </nav>
+                
+                <!-- 侧边栏 -->
+                <div class="sidebar-content">
+                    <nav class="sidebar-nav">
+                        
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- 主内容区域 -->
+            <main class="content" id="content">
+                <!-- 顶部导航 -->
+                <header class="navbar">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <!-- 面包屑导航 -->
+                    <div class="breadcrumb">
+                        <a href="/">首页</a><span class="breadcrumb-separator">/</span><span>index</span>
+                    </div>
+                    
+                    <!-- 搜索框 -->
+                    
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索文档" id="search-input">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                </header>
+
+                <!-- 文章内容 -->
+                <article class="markdown-section">
+                    <h1 id="yidocs">YiDocs</h1>
+<blockquote>
+<p>一个类似VuePress的轻量级文档生成工具</p>
+</blockquote>
+<h2 id="什么是yidocs？">什么是YiDocs？</h2>
+<p>YiDocs是一个简单、高效的静态文档生成工具，灵感来源于VuePress，但更加轻量级和易于使用。它可以帮助你快速创建美观、响应式的文档网站。</p>
+<h2 id="特性">特性</h2>
+<ul>
+<li>📝 <strong>简单易用</strong> - 基于Markdown编写文档，简单直观</li>
+<li>🎨 <strong>美观大方</strong> - 现代化的UI设计，响应式布局</li>
+<li>🚀 <strong>快速高效</strong> - 轻量级架构，构建速度快</li>
+<li>📱 <strong>响应式</strong> - 适配桌面和移动设备</li>
+<li>🎯 <strong>易于定制</strong> - 支持自定义主题和配置</li>
+</ul>
+<h2 id="快速开始">快速开始</h2>
+<h3 id="安装">安装</h3>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-y44n363f5" class=" language-bash"># 安装YiDocs
+npm install -g yidocs
+
+# 或者在当前项目中使用
+npm install --save-dev yidocs</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-y44n363f5')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="创建文档">创建文档</h3>
+<ol>
+<li><p>使用CLI工具快速初始化项目：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-2sxm903b1" class=" language-bash">yidocs init my-docs
+cd my-docs</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-2sxm903b1')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div></li>
+<li><p>启动开发服务器：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-qow2u12p4" class=" language-bash">yidocs dev</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-qow2u12p4')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div></li>
+<li><p>访问 <a href="http://localhost:3000">http://localhost:3000</a> 查看文档网站</p>
+</li>
+</ol>
+<h3 id="构建静态网站">构建静态网站</h3>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-tzq0raaw8" class=" language-bash"># 构建静态网站
+yidocs build</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-tzq0raaw8')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><p>构建后的静态文件位于项目根目录下的 <code>dist</code> 文件夹中。</p>
+<h2 id="文档目录结构">文档目录结构</h2>
+<p>推荐的文档目录结构如下：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-gvdbmuiyu" class="">my-docs/
+├── docs/                # 文档源文件目录
+│   ├── guide/           # 指南文档
+│   ├── api/             # API文档
+│   └── index.md         # 首页
+├── public/              # 静态资源目录
+│   ├── css/             # CSS文件
+│   └── js/              # JavaScript文件
+└── yidocs.config.js     # 配置文件</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-gvdbmuiyu')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="配置指南">配置指南</h2>
+<p>YiDocs通过 <code>yidocs.config.js</code> 文件进行配置。查看 <a href="/guide/configuration.html">配置指南</a> 章节了解更多详细信息。</p>
+<h2 id="下一步">下一步</h2>
+<ul>
+<li>查看 <a href="/guide/quickstart.html">快速开始</a> 了解如何开始使用 YiDocs</li>
+<li>查看 <a href="/guide/configuration.html">配置指南</a> 了解如何配置您的文档网站</li>
+<li>查看 <a href="/api/index.html">API 参考</a> 了解 YiDocs 的 API</li>
+<li>了解如何 <a href="/guide/customization.html">自定义主题</a></li>
+</ul>
+
+                </article>
+            </main>
+        </div>
+
+        <!-- 引入JavaScript -->
+        <script src="js/script.js"></script>
+        <!-- 代码高亮脚本 -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+        <script>
+            // 复制代码功能
+            function copyCode(codeId) {
+                const codeElement = document.getElementById(codeId);
+                if (codeElement) {
+                    const codeText = codeElement.textContent;
+                    navigator.clipboard.writeText(codeText).then(() => {
+                        // 显示复制成功的提示
+                        const copyBtn = codeElement.closest('.code-block-wrapper').querySelector('.copy-btn');
+                        if (copyBtn) {
+                            const originalContent = copyBtn.innerHTML;
+                            copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                            copyBtn.style.backgroundColor = 'var(--primary-color)';
+                            copyBtn.style.color = 'white';
+                            
+                            // 2秒后恢复原状
+                            setTimeout(() => {
+                                copyBtn.innerHTML = originalContent;
+                                copyBtn.style.backgroundColor = '';
+                                copyBtn.style.color = '';
+                            }, 2000);
+                        }
+                    }).catch(err => {
+                        console.error('复制失败:', err);
+                    });
+                }
+            }
+            
+            document.addEventListener('DOMContentLoaded', () => {
+                // 初始化代码高亮
+                document.querySelectorAll('pre code').forEach(block => {
+                    hljs.highlightBlock(block);
+                });
+            });
+        </script>
+    </body>
+    </html>
+  

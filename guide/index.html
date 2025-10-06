@@ -1,0 +1,148 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>index | YiDocs - 文档生成工具</title>
+        <meta name="description" content="一个轻量级、高效的静态文档生成工具，类似VuePress但更简单">
+        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- 代码高亮样式 -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github-dark.min.css">
+    </head>
+    <body>
+        <div class="container">
+            <!-- 侧边栏 -->
+            <aside class="sidebar" id="sidebar">
+                <div class="logo">
+                    <h1>YiDocs - 文档生成工具</h1>
+                    <p>一个轻量级、高效的静态文档生成工具，类似VuePress但更简单</p>
+                </div>
+                
+                <!-- 导航菜单 -->
+                <nav class="nav-menu">
+                    
+    <ul class="nav-list">
+      
+        <li class="nav-item">
+          <a href="/index.html" class="nav-link ">首页</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/index.html" class="nav-link ">指南</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/api/index.html" class="nav-link ">API</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/about" class="nav-link ">关于</a>
+        </li>
+        
+    </ul>
+  
+                </nav>
+                
+                <!-- 侧边栏 -->
+                <div class="sidebar-content">
+                    <nav class="sidebar-nav">
+                        
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- 主内容区域 -->
+            <main class="content" id="content">
+                <!-- 顶部导航 -->
+                <header class="navbar">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <!-- 面包屑导航 -->
+                    <div class="breadcrumb">
+                        <a href="/">首页</a><span class="breadcrumb-separator">/</span><span>guide\index</span>
+                    </div>
+                    
+                    <!-- 搜索框 -->
+                    
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索文档" id="search-input">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                </header>
+
+                <!-- 文章内容 -->
+                <article class="markdown-section">
+                    <h1 id="指南">指南</h1>
+<p>本指南将帮助你了解如何使用YiDocs创建和定制你的文档网站。</p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="/guide/quickstart.html">快速开始</a></li>
+<li><a href="/guide/installation.html">安装</a></li>
+<li><a href="/guide/configuration.html">配置</a></li>
+<li><a href="/guide/usage.html">使用指南</a></li>
+</ul>
+<h2 id="什么是yidocs？">什么是YiDocs？</h2>
+<p>YiDocs是一个轻量级的文档生成工具，它可以将Markdown文件转换为美观的静态网站。它的设计理念是简单、易用、高效。</p>
+<h2 id="为什么选择yidocs？">为什么选择YiDocs？</h2>
+<ul>
+<li><strong>简单</strong> - 无需复杂的配置和学习曲线</li>
+<li><strong>高效</strong> - 快速的构建速度和轻量级的架构</li>
+<li><strong>可定制</strong> - 支持自定义主题和配置</li>
+<li><strong>响应式</strong> - 自动适配各种设备屏幕</li>
+</ul>
+<h2 id="开始使用">开始使用</h2>
+<p>请查看<a href="/guide/quickstart.html">快速开始</a>章节来了解如何开始使用YiDocs。</p>
+
+                </article>
+            </main>
+        </div>
+
+        <!-- 引入JavaScript -->
+        <script src="../js/script.js"></script>
+        <!-- 代码高亮脚本 -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+        <script>
+            // 复制代码功能
+            function copyCode(codeId) {
+                const codeElement = document.getElementById(codeId);
+                if (codeElement) {
+                    const codeText = codeElement.textContent;
+                    navigator.clipboard.writeText(codeText).then(() => {
+                        // 显示复制成功的提示
+                        const copyBtn = codeElement.closest('.code-block-wrapper').querySelector('.copy-btn');
+                        if (copyBtn) {
+                            const originalContent = copyBtn.innerHTML;
+                            copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                            copyBtn.style.backgroundColor = 'var(--primary-color)';
+                            copyBtn.style.color = 'white';
+                            
+                            // 2秒后恢复原状
+                            setTimeout(() => {
+                                copyBtn.innerHTML = originalContent;
+                                copyBtn.style.backgroundColor = '';
+                                copyBtn.style.color = '';
+                            }, 2000);
+                        }
+                    }).catch(err => {
+                        console.error('复制失败:', err);
+                    });
+                }
+            }
+            
+            document.addEventListener('DOMContentLoaded', () => {
+                // 初始化代码高亮
+                document.querySelectorAll('pre code').forEach(block => {
+                    hljs.highlightBlock(block);
+                });
+            });
+        </script>
+    </body>
+    </html>
+  

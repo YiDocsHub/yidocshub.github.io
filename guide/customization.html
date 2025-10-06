@@ -1,0 +1,459 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>customization | YiDocs - 文档生成工具</title>
+        <meta name="description" content="一个轻量级、高效的静态文档生成工具，类似VuePress但更简单">
+        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- 代码高亮样式 -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github-dark.min.css">
+    </head>
+    <body>
+        <div class="container">
+            <!-- 侧边栏 -->
+            <aside class="sidebar" id="sidebar">
+                <div class="logo">
+                    <h1>YiDocs - 文档生成工具</h1>
+                    <p>一个轻量级、高效的静态文档生成工具，类似VuePress但更简单</p>
+                </div>
+                
+                <!-- 导航菜单 -->
+                <nav class="nav-menu">
+                    
+    <ul class="nav-list">
+      
+        <li class="nav-item">
+          <a href="/index.html" class="nav-link ">首页</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/index.html" class="nav-link ">指南</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/api/index.html" class="nav-link ">API</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/about" class="nav-link ">关于</a>
+        </li>
+        
+    </ul>
+  
+                </nav>
+                
+                <!-- 侧边栏 -->
+                <div class="sidebar-content">
+                    <nav class="sidebar-nav">
+                        
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- 主内容区域 -->
+            <main class="content" id="content">
+                <!-- 顶部导航 -->
+                <header class="navbar">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <!-- 面包屑导航 -->
+                    <div class="breadcrumb">
+                        <a href="/">首页</a><span class="breadcrumb-separator">/</span><span>guide\customization</span>
+                    </div>
+                    
+                    <!-- 搜索框 -->
+                    
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索文档" id="search-input">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                </header>
+
+                <!-- 文章内容 -->
+                <article class="markdown-section">
+                    <h1 id="自定义主题">自定义主题</h1>
+<p>YiDocs 提供了灵活的主题定制功能，让您可以根据自己的需求自定义文档网站的外观和功能。本指南将介绍如何自定义 YiDocs 的主题。</p>
+<h2 id="主题结构">主题结构</h2>
+<p>YiDocs 的主题系统基于 HTML、CSS 和 JavaScript。默认主题文件位于 YiDocs 包的内部，但您可以通过覆盖这些文件来自定义主题。</p>
+<p>推荐的自定义主题文件结构如下：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-g4jqyfqb6" class="">my-theme/
+├── templates/
+│   ├── layout.html       # 主布局模板
+│   ├── page.html         # 页面模板
+│   └── 404.html          # 404页面模板
+├── styles/
+│   ├── index.css         # 主样式文件
+│   └── highlight.css     # 代码高亮样式
+└── scripts/
+    └── index.js          # 主脚本文件</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-g4jqyfqb6')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="定制css样式">定制CSS样式</h2>
+<p>最简单的自定义方式是通过添加自定义 CSS 文件来覆盖默认样式。</p>
+<h3 id="方法一：使用-public-目录">方法一：使用 public 目录</h3>
+<ol>
+<li>在项目根目录下创建 <code>public</code> 目录（如果尚未创建）</li>
+<li>在 <code>public</code> 目录下创建 <code>css</code> 目录，并在其中创建自定义样式文件，例如 <code>custom.css</code></li>
+<li>在 <code>yidocs.config.js</code> 中添加配置以引入自定义样式</li>
+</ol>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-m9ufn9n0k" class=" language-javascript">module.exports = {
+  // ...其他配置
+  head: [
+    ['link', { rel: 'stylesheet', href: '/css/custom.css' }]
+  ]
+}</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-m9ufn9n0k')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="方法二：使用自定义主题目录">方法二：使用自定义主题目录</h3>
+<ol>
+<li>创建一个主题目录，例如 <code>my-theme</code></li>
+<li>在主题目录中创建 <code>styles</code> 目录，并添加样式文件</li>
+<li>在 <code>yidocs.config.js</code> 中配置自定义主题路径</li>
+</ol>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-68ti6bo52" class=" language-javascript">module.exports = {
+  // ...其他配置
+  themeDir: './my-theme'
+}</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-68ti6bo52')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="定制html模板">定制HTML模板</h2>
+<p>YiDocs 使用 HTML 模板来生成页面。您可以通过创建自定义模板文件来覆盖默认模板。</p>
+<h3 id="创建自定义布局模板">创建自定义布局模板</h3>
+<ol>
+<li>在自定义主题目录中创建 <code>templates</code> 目录</li>
+<li>创建 <code>layout.html</code> 文件，这是主布局模板</li>
+</ol>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-uw3iv8f3u" class=" language-html"><!DOCTYPE html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }} | {{ description }}</title>
+  <!-- 引入默认样式 -->
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- 引入自定义样式 -->
+  <link rel="stylesheet" href="/styles/custom.css">
+  <!-- 引入代码高亮样式 -->
+  <link rel="stylesheet" href="/css/highlight.css">
+  <!-- 配置的额外头部标签 -->
+  {% for item in head %}
+    {% if item[0] === 'link' %}
+      <link
+        {% for key, value in item[1] %}
+          {{ key }}="{{ value }}"
+        {% endfor %}
+      />
+    {% elif item[0] === 'script' %}
+      <script
+        {% for key, value in item[1] %}
+          {{ key }}="{{ value }}"
+        {% endfor %}
+      ></script>
+    {% elif item[0] === 'meta' %}
+      <meta
+        {% for key, value in item[1] %}
+          {{ key }}="{{ value }}"
+        {% endfor %}
+      />
+    {% endif %}
+  {% endfor %}
+</head>
+<body>
+  <!-- 头部导航 -->
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo">{{ title }}</a>
+      <nav class="nav">
+        {% for item in nav %}
+          {% if item.items %}
+            <div class="nav-item dropdown">
+              <a href="#" class="nav-link">{{ item.text }} ▾</a>
+              <div class="dropdown-menu">
+                {% for child in item.items %}
+                  <a href="{{ child.link }}" class="dropdown-item">{{ child.text }}</a>
+                {% endfor %}
+              </div>
+            </div>
+          {% else %}
+            <a href="{{ item.link }}" class="nav-link">{{ item.text }}</a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主要内容 -->
+  <main class="main">
+    <div class="container">
+      <div class="sidebar">
+        <!-- 侧边栏导航 -->
+        {% for sidebarItem in sidebar %}
+          <div class="sidebar-section">
+            <h3 class="sidebar-title">{{ sidebarItem.title }}</h3>
+            <ul class="sidebar-list">
+              {% for child in sidebarItem.children %}
+                {% if child.link %}
+                  <li class="sidebar-item">
+                    <a href="{{ child.link }}" class="sidebar-link {% if currentPath === child.link %}active{% endif %}">{{ child.text }}</a>
+                  </li>
+                {% else %}
+                  <li class="sidebar-item">
+                    <a href="/{{ sidebarItem.path }}{{ child }}" class="sidebar-link {% if currentPath === '/' + sidebarItem.path + child %}active{% endif %}">{{ child }}</a>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="content">
+        <!-- 面包屑导航 -->
+        <div class="breadcrumb">
+          {% for item in breadcrumb %}
+            {% if loop.last %}
+              <span class="breadcrumb-item active">{{ item.text }}</span>
+            {% else %}
+              <a href="{{ item.link }}" class="breadcrumb-item">{{ item.text }}</a>
+              <span class="breadcrumb-separator">/</span>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <!-- 页面内容 -->
+        <div class="page-content">
+          {{ content }}
+        </div>
+        <!-- 页脚信息 -->
+        <div class="page-footer">
+          {% if lastUpdated %}
+            <div class="last-updated">
+              最后更新时间: {{ lastUpdated }}
+            </div>
+          {% endif %}
+          {% if editLink %}
+            <a href="{{ editLink }}" class="edit-link" target="_blank">{{ editLinkText }}</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <p class="copyright">&copy; {{ new Date().getFullYear() }} {{ title }}. All rights reserved.</p>
+      {% if repo %}
+        <a href="{{ repo }}" class="repo-link" target="_blank">
+          <svg class="github-icon" viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
+          </svg>
+          GitHub
+        </a>
+      {% endif %}
+    </div>
+  </footer>
+
+  <!-- 引入默认脚本 -->
+  <script src="/js/main.js"></script>
+  <!-- 引入自定义脚本 -->
+  <script src="/scripts/custom.js"></script>
+</body>
+</html></code></pre>
+    <button class="copy-btn" onclick="copyCode('code-uw3iv8f3u')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="定制javascript功能">定制JavaScript功能</h2>
+<p>您可以通过添加自定义 JavaScript 来扩展 YiDocs 的功能。</p>
+<h3 id="添加自定义脚本">添加自定义脚本</h3>
+<ol>
+<li>在自定义主题目录中创建 <code>scripts</code> 目录</li>
+<li>创建 <code>index.js</code> 文件，添加自定义功能</li>
+</ol>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-4tknonae7" class=" language-javascript">// 自定义脚本示例
+(function() {
+  // 等待文档加载完成
+  document.addEventListener('DOMContentLoaded', function() {
+    // 添加平滑滚动效果
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // 实现暗黑模式切换
+    const themeToggle = document.createElement('button');
+    themeToggle.textContent = '切换主题';
+    themeToggle.className = 'theme-toggle';
+    document.body.appendChild(themeToggle);
+
+    themeToggle.addEventListener('click', function() {
+      document.body.classList.toggle('dark-theme');
+    });
+
+    // 添加返回顶部按钮
+    const backToTopButton = document.createElement('button');
+    backToTopButton.textContent = '↑';
+    backToTopButton.className = 'back-to-top';
+    document.body.appendChild(backToTopButton);
+
+    backToTopButton.addEventListener('click', function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    window.addEventListener('scroll', function() {
+      if (window.pageYOffset > 300) {
+        backToTopButton.style.display = 'block';
+      } else {
+        backToTopButton.style.display = 'none';
+      }
+    });
+  });
+})();</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-4tknonae7')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="自定义代码高亮主题">自定义代码高亮主题</h2>
+<p>YiDocs 使用 highlight.js 进行代码高亮。您可以自定义代码高亮主题。</p>
+<ol>
+<li>在自定义主题目录中创建 <code>styles</code> 目录</li>
+<li>创建 <code>highlight.css</code> 文件，添加自定义代码高亮样式</li>
+</ol>
+<p>您也可以从 <a href="https://highlightjs.org/static/demo/">highlight.js 主题库</a> 选择一个主题，并复制其 CSS 代码。</p>
+<h2 id="插件系统">插件系统</h2>
+<p>YiDocs 提供了插件系统，让您可以通过插件扩展其功能。</p>
+<h3 id="创建插件">创建插件</h3>
+<p>插件是一个 JavaScript 模块，导出一个函数，该函数接收 YiDocs 实例作为参数。</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-4scowk5h5" class=" language-javascript">module.exports = (yidocs) => {
+  // 在构建前执行
+  yidocs.hooks.beforeBuild.tap('MyPlugin', () => {
+    console.log('构建开始前执行的操作');
+  });
+
+  // 在页面渲染前执行
+  yidocs.hooks.beforeRender.tap('MyPlugin', (page) => {
+    console.log('页面渲染前执行的操作', page.path);
+    // 可以修改页面数据
+    return page;
+  });
+
+  // 在构建后执行
+  yidocs.hooks.afterBuild.tap('MyPlugin', () => {
+    console.log('构建完成后执行的操作');
+  });
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-4scowk5h5')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="使用插件">使用插件</h3>
+<p>在 <code>yidocs.config.js</code> 中配置插件：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-5rzzvdns1" class=" language-javascript">module.exports = {
+  // ...其他配置
+  plugins: [
+    require('./my-plugin'),
+    // 可以传递选项给插件
+    [require('./my-plugin-with-options'), {
+      option1: 'value1',
+      option2: 'value2'
+    }]
+  ]
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-5rzzvdns1')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="主题继承">主题继承</h2>
+<p>您可以创建一个基于默认主题的自定义主题，只覆盖需要修改的部分。</p>
+<h3 id="创建继承主题">创建继承主题</h3>
+<ol>
+<li>创建主题目录</li>
+<li>在主题目录中只创建需要覆盖的文件</li>
+<li>在 <code>yidocs.config.js</code> 中配置主题路径</li>
+</ol>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-s5uapoxr6" class=" language-javascript">module.exports = {
+  // ...其他配置
+  themeDir: './my-theme'
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-s5uapoxr6')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><p>YiDocs 会首先查找自定义主题目录中的文件，如果找不到，则使用默认主题的文件。</p>
+<h2 id="最佳实践">最佳实践</h2>
+<ol>
+<li><strong>保持简洁</strong> - 只修改必要的部分，避免过度定制</li>
+<li><strong>使用版本控制</strong> - 将自定义主题文件纳入版本控制</li>
+<li><strong>测试</strong> - 在不同设备和浏览器上测试自定义主题</li>
+<li><strong>性能优化</strong> - 优化 CSS 和 JavaScript 以提高性能</li>
+<li><strong>文档</strong> - 为自定义主题编写文档，以便团队成员了解如何使用和维护</li>
+</ol>
+<h2 id="示例">示例</h2>
+<p>查看 <a href="https://github.com/yourusername/yidocs/tree/main/examples/themes">主题示例</a> 了解更多自定义主题的示例。</p>
+
+                </article>
+            </main>
+        </div>
+
+        <!-- 引入JavaScript -->
+        <script src="../js/script.js"></script>
+        <!-- 代码高亮脚本 -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+        <script>
+            // 复制代码功能
+            function copyCode(codeId) {
+                const codeElement = document.getElementById(codeId);
+                if (codeElement) {
+                    const codeText = codeElement.textContent;
+                    navigator.clipboard.writeText(codeText).then(() => {
+                        // 显示复制成功的提示
+                        const copyBtn = codeElement.closest('.code-block-wrapper').querySelector('.copy-btn');
+                        if (copyBtn) {
+                            const originalContent = copyBtn.innerHTML;
+                            copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                            copyBtn.style.backgroundColor = 'var(--primary-color)';
+                            copyBtn.style.color = 'white';
+                            
+                            // 2秒后恢复原状
+                            setTimeout(() => {
+                                copyBtn.innerHTML = originalContent;
+                                copyBtn.style.backgroundColor = '';
+                                copyBtn.style.color = '';
+                            }, 2000);
+                        }
+                    }).catch(err => {
+                        console.error('复制失败:', err);
+                    });
+                }
+            }
+            
+            document.addEventListener('DOMContentLoaded', () => {
+                // 初始化代码高亮
+                document.querySelectorAll('pre code').forEach(block => {
+                    hljs.highlightBlock(block);
+                });
+            });
+        </script>
+    </body>
+    </html>
+  

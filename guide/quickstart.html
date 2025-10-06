@@ -1,0 +1,271 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>quickstart | YiDocs - 文档生成工具</title>
+        <meta name="description" content="一个轻量级、高效的静态文档生成工具，类似VuePress但更简单">
+        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- 代码高亮样式 -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github-dark.min.css">
+    </head>
+    <body>
+        <div class="container">
+            <!-- 侧边栏 -->
+            <aside class="sidebar" id="sidebar">
+                <div class="logo">
+                    <h1>YiDocs - 文档生成工具</h1>
+                    <p>一个轻量级、高效的静态文档生成工具，类似VuePress但更简单</p>
+                </div>
+                
+                <!-- 导航菜单 -->
+                <nav class="nav-menu">
+                    
+    <ul class="nav-list">
+      
+        <li class="nav-item">
+          <a href="/index.html" class="nav-link ">首页</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/index.html" class="nav-link ">指南</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/api/index.html" class="nav-link ">API</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/about" class="nav-link ">关于</a>
+        </li>
+        
+    </ul>
+  
+                </nav>
+                
+                <!-- 侧边栏 -->
+                <div class="sidebar-content">
+                    <nav class="sidebar-nav">
+                        
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- 主内容区域 -->
+            <main class="content" id="content">
+                <!-- 顶部导航 -->
+                <header class="navbar">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <!-- 面包屑导航 -->
+                    <div class="breadcrumb">
+                        <a href="/">首页</a><span class="breadcrumb-separator">/</span><span>guide\quickstart</span>
+                    </div>
+                    
+                    <!-- 搜索框 -->
+                    
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索文档" id="search-input">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                </header>
+
+                <!-- 文章内容 -->
+                <article class="markdown-section">
+                    <h1 id="快速开始">快速开始</h1>
+<p>本章节将帮助你快速上手YiDocs，创建并运行你的第一个文档网站。</p>
+<h2 id="前提条件">前提条件</h2>
+<p>在开始之前，你需要安装以下软件：</p>
+<ul>
+<li><a href="https://nodejs.org/">Node.js</a> (v14.0或更高版本)</li>
+<li><a href="https://www.npmjs.com/">npm</a>、<a href="https://yarnpkg.com/">yarn</a> 或 <a href="https://pnpm.io/">pnpm</a></li>
+</ul>
+<h2 id="创建你的第一个文档网站">创建你的第一个文档网站</h2>
+<h3 id="步骤1：安装yidocs">步骤1：安装YiDocs</h3>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-e2s1oe1u7" class=" language-bash"># 全局安装
+npm install -g yidocs
+
+# 或者在当前项目中安装
+npm install --save-dev yidocs</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-e2s1oe1u7')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="步骤2：初始化项目">步骤2：初始化项目</h3>
+<p>使用YiDocs CLI工具快速初始化一个新的文档项目：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-00o1b6obx" class=" language-bash"># 在当前目录初始化
+yidocs init
+
+# 或者在指定目录初始化
+yidocs init my-docs</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-00o1b6obx')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><p>如果你不想使用CLI工具，也可以手动创建以下文件结构：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-coe6deio4" class="">my-docs/
+├── docs/
+│   ├── guide/
+│   ├── api/
+│   └── index.md
+├── public/
+│   ├── css/
+│   └── js/
+└── yidocs.config.js</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-coe6deio4')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="步骤3：创建配置文件">步骤3：创建配置文件</h3>
+<p>在项目根目录创建 <code>yidocs.config.js</code> 文件，添加基本配置：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-kya7x45sd" class=" language-javascript">module.exports = {
+  // 网站标题
+  title: '我的文档网站',
+  
+  // 网站描述
+  description: '使用YiDocs创建的文档网站',
+  
+  // 语言设置
+  lang: 'zh-CN',
+  
+  // 主题配置
+  themeConfig: {
+    // 导航栏配置
+    nav: [
+      { text: '首页', link: '/' },
+      { text: '指南', link: '/guide/' },
+      { text: 'API', link: '/api/' },
+      { text: '关于', link: '/about/' }
+    ],
+    
+    // 侧边栏配置
+    sidebar: {
+      '/guide/': [
+        { text: '介绍', link: '/guide/about' },
+        { text: '快速开始', link: '/guide/quickstart' }
+      ],
+      '/api/': [
+        { text: '概述', link: '/api/' },
+        { text: '参考', link: '/api/reference' }
+      ]
+    }
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-kya7x45sd')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="步骤4：创建首页内容">步骤4：创建首页内容</h3>
+<p>在 <code>docs</code> 目录下创建 <code>index.md</code> 文件，添加首页内容：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-kn6w7s25z" class=" language-markdown"># 欢迎使用我的文档网站
+
+> 这是一个使用YiDocs创建的文档网站
+
+## 什么是YiDocs？
+
+YiDocs是一个简单、高效的静态文档生成工具，它可以帮助你快速创建美观、响应式的文档网站。
+
+## 特性
+
+- 📝 基于Markdown编写文档
+- 🎨 美观的响应式设计
+- 🚀 快速的开发服务器
+- 📦 易于构建和部署
+
+## 快速开始
+
+查看[指南](/guide/)了解如何使用本项目。</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-kn6w7s25z')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="步骤5：启动开发服务器">步骤5：启动开发服务器</h3>
+<p>运行以下命令启动开发服务器：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-vilonrrmy" class=" language-bash"># 如果是全局安装
+yidocs dev
+
+# 如果是项目内安装
+npx yidocs dev
+
+# 或者使用自定义端口
+yidocs dev --port 4000</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-vilonrrmy')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><p>然后打开浏览器访问 <code>http://localhost:3000</code>（或你指定的端口）查看文档网站。</p>
+<h3 id="步骤6：构建静态网站">步骤6：构建静态网站</h3>
+<p>当你完成文档编写后，可以使用以下命令构建静态网站：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-fkr3oun05" class=" language-bash"># 如果是全局安装
+yidocs build
+
+# 如果是项目内安装
+npx yidocs build</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-fkr3oun05')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><p>构建后的静态文件将生成在项目根目录的 <code>dist</code> 文件夹中。你可以将这些文件部署到任何静态网站托管服务，如GitHub Pages、Netlify等。</p>
+<h2 id="常见问题">常见问题</h2>
+<p><strong>Q: 如何自定义网站的外观？</strong>
+A: 你可以在 <code>public/css</code> 目录下创建自定义CSS文件，或者在 <code>yidocs.config.js</code> 中配置主题选项。</p>
+<p><strong>Q: 如何添加新的导航项或侧边栏项目？</strong>
+A: 在 <code>yidocs.config.js</code> 文件中的 <code>themeConfig.nav</code> 和 <code>themeConfig.sidebar</code> 配置中添加相应的项目。</p>
+<p><strong>Q: 开发服务器的默认端口是多少？</strong>
+A: 默认端口是3000，你可以通过命令行参数 <code>--port</code> 设置自定义端口。</p>
+<p><strong>Q: 构建的静态文件在哪里？</strong>
+A: 构建后的静态文件位于项目根目录下的 <code>dist</code> 文件夹中。</p>
+
+                </article>
+            </main>
+        </div>
+
+        <!-- 引入JavaScript -->
+        <script src="../js/script.js"></script>
+        <!-- 代码高亮脚本 -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+        <script>
+            // 复制代码功能
+            function copyCode(codeId) {
+                const codeElement = document.getElementById(codeId);
+                if (codeElement) {
+                    const codeText = codeElement.textContent;
+                    navigator.clipboard.writeText(codeText).then(() => {
+                        // 显示复制成功的提示
+                        const copyBtn = codeElement.closest('.code-block-wrapper').querySelector('.copy-btn');
+                        if (copyBtn) {
+                            const originalContent = copyBtn.innerHTML;
+                            copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                            copyBtn.style.backgroundColor = 'var(--primary-color)';
+                            copyBtn.style.color = 'white';
+                            
+                            // 2秒后恢复原状
+                            setTimeout(() => {
+                                copyBtn.innerHTML = originalContent;
+                                copyBtn.style.backgroundColor = '';
+                                copyBtn.style.color = '';
+                            }, 2000);
+                        }
+                    }).catch(err => {
+                        console.error('复制失败:', err);
+                    });
+                }
+            }
+            
+            document.addEventListener('DOMContentLoaded', () => {
+                // 初始化代码高亮
+                document.querySelectorAll('pre code').forEach(block => {
+                    hljs.highlightBlock(block);
+                });
+            });
+        </script>
+    </body>
+    </html>
+  

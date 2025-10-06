@@ -1,0 +1,194 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>index | YiDocs - 文档生成工具</title>
+        <meta name="description" content="一个轻量级、高效的静态文档生成工具，类似VuePress但更简单">
+        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- 代码高亮样式 -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github-dark.min.css">
+    </head>
+    <body>
+        <div class="container">
+            <!-- 侧边栏 -->
+            <aside class="sidebar" id="sidebar">
+                <div class="logo">
+                    <h1>YiDocs - 文档生成工具</h1>
+                    <p>一个轻量级、高效的静态文档生成工具，类似VuePress但更简单</p>
+                </div>
+                
+                <!-- 导航菜单 -->
+                <nav class="nav-menu">
+                    
+    <ul class="nav-list">
+      
+        <li class="nav-item">
+          <a href="/index.html" class="nav-link ">首页</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/index.html" class="nav-link ">指南</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/api/index.html" class="nav-link ">API</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/about" class="nav-link ">关于</a>
+        </li>
+        
+    </ul>
+  
+                </nav>
+                
+                <!-- 侧边栏 -->
+                <div class="sidebar-content">
+                    <nav class="sidebar-nav">
+                        
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- 主内容区域 -->
+            <main class="content" id="content">
+                <!-- 顶部导航 -->
+                <header class="navbar">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <!-- 面包屑导航 -->
+                    <div class="breadcrumb">
+                        <a href="/">首页</a><span class="breadcrumb-separator">/</span><span>api\index</span>
+                    </div>
+                    
+                    <!-- 搜索框 -->
+                    
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索文档" id="search-input">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                </header>
+
+                <!-- 文章内容 -->
+                <article class="markdown-section">
+                    <h1 id="api参考">API参考</h1>
+<p>本章节提供YiDocs的API参考文档，帮助您了解如何在项目中使用YiDocs的各项功能。</p>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="/api/index.html">概述</a></li>
+<li><a href="/api/cli.html">CLI工具</a></li>
+<li><a href="/api/core.html">核心API</a></li>
+<li><a href="/api/plugins.html">插件系统</a></li>
+<li><a href="/api/config.html">配置参考</a></li>
+</ul>
+<h2 id="简介">简介</h2>
+<p>YiDocs提供了一系列API和工具，让您可以：</p>
+<ul>
+<li>通过命令行工具快速创建和管理文档项目</li>
+<li>通过核心API以编程方式使用YiDocs的功能</li>
+<li>通过插件系统扩展YiDocs的功能</li>
+<li>通过配置文件自定义文档网站的外观和行为</li>
+</ul>
+<h2 id="api分类">API分类</h2>
+<p>YiDocs的API主要分为以下几类：</p>
+<ul>
+<li><strong>CLI工具</strong> - 命令行接口，用于快速创建和管理文档项目</li>
+<li><strong>核心API</strong> - YiDocs的核心功能接口，用于以编程方式使用YiDocs</li>
+<li><strong>插件API</strong> - 用于开发和使用插件的接口</li>
+<li><strong>配置API</strong> - 配置文件中可用的选项和参数</li>
+</ul>
+<h2 id="快速开始">快速开始</h2>
+<h3 id="命令行工具">命令行工具</h3>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-dufm5g6op" class=" language-bash"># 安装YiDocs
+npm install -g yidocs
+
+# 使用命令行工具
+# 初始化项目
+yidocs init my-docs
+# 启动开发服务器
+yidocs dev
+# 构建静态网站
+yidocs build</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-dufm5g6op')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="以编程方式使用">以编程方式使用</h3>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-k07ic7sh5" class=" language-javascript">const yidocs = require('yidocs');
+
+// 启动开发服务器
+yidocs.startServer({
+  port: 3000,
+  host: 'localhost'
+});
+
+// 构建静态网站
+yidocs.build({
+  outputDir: 'dist'
+});</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-k07ic7sh5')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="下一步">下一步</h2>
+<ul>
+<li>查看 <a href="/api/cli.html">CLI工具</a> 了解命令行工具的使用方法</li>
+<li>查看 <a href="/api/core.html">核心API</a> 了解如何以编程方式使用YiDocs</li>
+<li>查看 <a href="/api/plugins.html">插件系统</a> 了解如何开发和使用插件</li>
+<li>查看 <a href="/api/config.html">配置参考</a> 了解所有可用的配置选项</li>
+</ul>
+
+                </article>
+            </main>
+        </div>
+
+        <!-- 引入JavaScript -->
+        <script src="../js/script.js"></script>
+        <!-- 代码高亮脚本 -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+        <script>
+            // 复制代码功能
+            function copyCode(codeId) {
+                const codeElement = document.getElementById(codeId);
+                if (codeElement) {
+                    const codeText = codeElement.textContent;
+                    navigator.clipboard.writeText(codeText).then(() => {
+                        // 显示复制成功的提示
+                        const copyBtn = codeElement.closest('.code-block-wrapper').querySelector('.copy-btn');
+                        if (copyBtn) {
+                            const originalContent = copyBtn.innerHTML;
+                            copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                            copyBtn.style.backgroundColor = 'var(--primary-color)';
+                            copyBtn.style.color = 'white';
+                            
+                            // 2秒后恢复原状
+                            setTimeout(() => {
+                                copyBtn.innerHTML = originalContent;
+                                copyBtn.style.backgroundColor = '';
+                                copyBtn.style.color = '';
+                            }, 2000);
+                        }
+                    }).catch(err => {
+                        console.error('复制失败:', err);
+                    });
+                }
+            }
+            
+            document.addEventListener('DOMContentLoaded', () => {
+                // 初始化代码高亮
+                document.querySelectorAll('pre code').forEach(block => {
+                    hljs.highlightBlock(block);
+                });
+            });
+        </script>
+    </body>
+    </html>
+  

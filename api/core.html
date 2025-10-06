@@ -1,0 +1,467 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>core | YiDocs - 文档生成工具</title>
+        <meta name="description" content="一个轻量级、高效的静态文档生成工具，类似VuePress但更简单">
+        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- 代码高亮样式 -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github-dark.min.css">
+    </head>
+    <body>
+        <div class="container">
+            <!-- 侧边栏 -->
+            <aside class="sidebar" id="sidebar">
+                <div class="logo">
+                    <h1>YiDocs - 文档生成工具</h1>
+                    <p>一个轻量级、高效的静态文档生成工具，类似VuePress但更简单</p>
+                </div>
+                
+                <!-- 导航菜单 -->
+                <nav class="nav-menu">
+                    
+    <ul class="nav-list">
+      
+        <li class="nav-item">
+          <a href="/index.html" class="nav-link ">首页</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/index.html" class="nav-link ">指南</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/api/index.html" class="nav-link ">API</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/about" class="nav-link ">关于</a>
+        </li>
+        
+    </ul>
+  
+                </nav>
+                
+                <!-- 侧边栏 -->
+                <div class="sidebar-content">
+                    <nav class="sidebar-nav">
+                        
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- 主内容区域 -->
+            <main class="content" id="content">
+                <!-- 顶部导航 -->
+                <header class="navbar">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <!-- 面包屑导航 -->
+                    <div class="breadcrumb">
+                        <a href="/">首页</a><span class="breadcrumb-separator">/</span><span>api\core</span>
+                    </div>
+                    
+                    <!-- 搜索框 -->
+                    
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索文档" id="search-input">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                </header>
+
+                <!-- 文章内容 -->
+                <article class="markdown-section">
+                    <h1 id="核心api">核心API</h1>
+<p>YiDocs 提供了核心API，让您可以在自己的Node.js应用程序中以编程方式使用YiDocs的功能。本章节将详细介绍这些API的使用方法。</p>
+<h2 id="安装">安装</h2>
+<p>在使用核心API之前，需要先安装YiDocs：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-r4hkig3yg" class=" language-bash">npm install yidocs --save</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-r4hkig3yg')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="引入yidocs">引入YiDocs</h2>
+<p>在Node.js应用程序中，可以通过require引入YiDocs：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-se2nykp7c" class=" language-javascript">const yidocs = require('yidocs');</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-se2nykp7c')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="主要api">主要API</h2>
+<h3 id="startserveroptions">startServer(options)</h3>
+<p>启动开发服务器，用于本地预览和编辑文档。</p>
+<h4 id="参数">参数</h4>
+<p><code>options</code> - <code>Object</code> - 配置选项</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>port</code></td>
+<td><code>number</code></td>
+<td><code>3000</code></td>
+<td>服务器端口号</td>
+</tr>
+<tr>
+<td><code>host</code></td>
+<td><code>string</code></td>
+<td><code>&#39;localhost&#39;</code></td>
+<td>服务器主机名</td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td><code>string</code></td>
+<td><code>&#39;yidocs.config.js&#39;</code></td>
+<td>配置文件路径</td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>是否自动打开浏览器</td>
+</tr>
+<tr>
+<td><code>hotReload</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>是否启用热更新</td>
+</tr>
+</tbody></table>
+<h4 id="返回值">返回值</h4>
+<p><code>Promise&lt;Server&gt;</code> - 返回一个Promise，解析为Node.js的HTTP服务器实例。</p>
+<h4 id="示例">示例</h4>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-x8neapref" class=" language-javascript">const yidocs = require('yidocs');
+
+// 启动开发服务器
+yidocs.startServer({
+  port: 3000,
+  host: 'localhost',
+  open: true
+}).then(server => {
+  console.log('开发服务器已启动在 http://localhost:3000');
+}).catch(err => {
+  console.error('启动开发服务器失败:', err);
+});</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-x8neapref')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="buildoptions">build(options)</h3>
+<p>构建静态网站，生成可部署的HTML、CSS和JavaScript文件。</p>
+<h4 id="参数-1">参数</h4>
+<p><code>options</code> - <code>Object</code> - 配置选项</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>config</code></td>
+<td><code>string</code></td>
+<td><code>&#39;yidocs.config.js&#39;</code></td>
+<td>配置文件路径</td>
+</tr>
+<tr>
+<td><code>outputDir</code></td>
+<td><code>string</code></td>
+<td><code>&#39;dist&#39;</code></td>
+<td>输出目录路径</td>
+</tr>
+<tr>
+<td><code>minify</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>是否压缩输出文件</td>
+</tr>
+<tr>
+<td><code>clean</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>构建前是否清空输出目录</td>
+</tr>
+</tbody></table>
+<h4 id="返回值-1">返回值</h4>
+<p><code>Promise&lt;void&gt;</code> - 返回一个Promise，表示构建过程是否完成。</p>
+<h4 id="示例-1">示例</h4>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-vjfx294u7" class=" language-javascript">const yidocs = require('yidocs');
+
+// 构建静态网站
+yidocs.build({
+  outputDir: 'build',
+  minify: true,
+  clean: true
+}).then(() => {
+  console.log('构建完成！');
+}).catch(err => {
+  console.error('构建失败:', err);
+});</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-vjfx294u7')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="version">version</h3>
+<p>获取YiDocs的版本号。</p>
+<h4 id="类型">类型</h4>
+<p><code>string</code></p>
+<h4 id="示例-2">示例</h4>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-v66w3p6p6" class=" language-javascript">const yidocs = require('yidocs');
+
+console.log('YiDocs版本:', yidocs.version);</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-v66w3p6p6')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="高级api">高级API</h2>
+<h3 id="createconfigoptions">createConfig(options)</h3>
+<p>创建YiDocs配置对象。</p>
+<h4 id="参数-2">参数</h4>
+<p><code>options</code> - <code>Object</code> - 配置选项，与<code>yidocs.config.js</code>文件中的选项相同。</p>
+<h4 id="返回值-2">返回值</h4>
+<p><code>Object</code> - 返回配置对象。</p>
+<h4 id="示例-3">示例</h4>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-50z05mclk" class=" language-javascript">const yidocs = require('yidocs');
+
+// 创建配置对象
+const config = yidocs.createConfig({
+  title: 'My Documentation',
+  description: 'This is my documentation site',
+  themeConfig: {
+    nav: [
+      { text: 'Home', link: '/' },
+      { text: 'Guide', link: '/guide/' }
+    ]
+  }
+});
+
+// 使用配置对象启动服务器
+yidocs.startServer({
+  port: 3000,
+  host: 'localhost',
+  config: config
+});</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-50z05mclk')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="parsemarkdowncontent-options">parseMarkdown(content, options)</h3>
+<p>解析Markdown内容，转换为HTML。</p>
+<h4 id="参数-3">参数</h4>
+<ul>
+<li><code>content</code> - <code>string</code> - Markdown内容</li>
+<li><code>options</code> - <code>Object</code> - 解析选项<ul>
+<li><code>lineNumbers</code> - <code>boolean</code> - 是否显示代码块行号，默认为<code>true</code></li>
+<li><code>copyCode</code> - <code>boolean</code> - 是否添加代码复制功能，默认为<code>true</code></li>
+<li><code>highlightTheme</code> - <code>string</code> - 代码高亮主题，默认为<code>&#39;atom-one-dark&#39;</code></li>
+</ul>
+</li>
+</ul>
+<h4 id="返回值-3">返回值</h4>
+<p><code>string</code> - 返回转换后的HTML内容。</p>
+<h4 id="示例-4">示例</h4>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-pbyjp130n" class=" language-javascript">const yidocs = require('yidocs');
+
+// 解析Markdown内容
+const html = yidocs.parseMarkdown('# Hello World', {
+  lineNumbers: true,
+  copyCode: true
+});
+
+console.log(html);
+// 输出: <h1>Hello World</h1></code></pre>
+    <button class="copy-btn" onclick="copyCode('code-pbyjp130n')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="generatesiteconfig">generateSite(config)</h3>
+<p>生成完整的文档网站。</p>
+<h4 id="参数-4">参数</h4>
+<p><code>config</code> - <code>Object</code> - YiDocs配置对象。</p>
+<h4 id="返回值-4">返回值</h4>
+<p><code>Promise&lt;Object&gt;</code> - 返回一个Promise，解析为包含网站内容和结构的对象。</p>
+<h4 id="示例-5">示例</h4>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-0997najgm" class=" language-javascript">const yidocs = require('yidocs');
+
+// 生成网站
+yidocs.generateSite({
+  title: 'My Documentation',
+  docsDir: 'docs',
+  outputDir: 'dist'
+}).then(site => {
+  console.log('网站生成成功:', site.pages.length, '个页面');
+}).catch(err => {
+  console.error('网站生成失败:', err);
+});</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-0997najgm')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="使用示例">使用示例</h2>
+<p>以下是一些使用YiDocs核心API的完整示例。</p>
+<h3 id="示例1：创建自定义开发服务器">示例1：创建自定义开发服务器</h3>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-lvvjp3ssu" class=" language-javascript">const yidocs = require('yidocs');
+const express = require('express');
+
+// 创建Express应用
+const app = express();
+const PORT = 3000;
+
+// 添加自定义中间件
+app.use((req, res, next) => {
+  console.log(`访问: ${req.url}`);
+  next();
+});
+
+// 启动YiDocs开发服务器
+yidocs.startServer({
+  port: PORT,
+  host: 'localhost',
+  app: app // 使用自定义Express应用
+}).then(() => {
+  console.log(`自定义开发服务器已启动在 http://localhost:${PORT}`);
+}).catch(err => {
+  console.error('启动服务器失败:', err);
+});</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-lvvjp3ssu')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="示例2：构建并部署到github-pages">示例2：构建并部署到GitHub Pages</h3>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-mfg6h4iud" class=" language-javascript">const yidocs = require('yidocs');
+const ghpages = require('gh-pages');
+const path = require('path');
+
+// 构建静态网站
+yidocs.build({
+  outputDir: 'dist',
+  minify: true,
+  clean: true
+}).then(() => {
+  console.log('构建完成，准备部署到GitHub Pages...');
+  
+  // 部署到GitHub Pages
+  ghpages.publish(path.join(__dirname, 'dist'), {
+    branch: 'gh-pages',
+    repo: 'https://github.com/yourusername/your-repo.git'
+  }, (err) => {
+    if (err) {
+      console.error('部署失败:', err);
+    } else {
+      console.log('部署成功！');
+    }
+  });
+}).catch(err => {
+  console.error('构建失败:', err);
+});</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-mfg6h4iud')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="示例3：监听文件变化并自动构建">示例3：监听文件变化并自动构建</h3>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-4d3b8wwlq" class=" language-javascript">const yidocs = require('yidocs');
+const chokidar = require('chokidar');
+
+// 构建函数
+function buildDocs() {
+  console.log('开始构建文档...');
+  return yidocs.build({
+    outputDir: 'dist',
+    clean: true
+  }).then(() => {
+    console.log('构建完成！');
+  }).catch(err => {
+    console.error('构建失败:', err);
+  });
+}
+
+// 初始构建
+buildDocs();
+
+// 监听文件变化
+const watcher = chokidar.watch(['docs/**/*.md', 'yidocs.config.js'], {
+  ignored: /(^|[\\/])\../,
+  persistent: true
+});
+
+console.log('开始监听文件变化...');
+
+watcher
+  .on('change', (path) => {
+    console.log(`文件变化: ${path}`);
+    buildDocs();
+  })
+  .on('add', (path) => {
+    console.log(`文件添加: ${path}`);
+    buildDocs();
+n  }
+</think>
+我在创建核心API文档时，看起来文件内容被截断了。让我继续完成这个文件的创建。
+</think>
+{"toolcall":{"thought":"继续创建核心API文档的剩余部分，因为前面的内容被截断了。","name":"update_file","params":{</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-4d3b8wwlq')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div>
+                </article>
+            </main>
+        </div>
+
+        <!-- 引入JavaScript -->
+        <script src="../js/script.js"></script>
+        <!-- 代码高亮脚本 -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+        <script>
+            // 复制代码功能
+            function copyCode(codeId) {
+                const codeElement = document.getElementById(codeId);
+                if (codeElement) {
+                    const codeText = codeElement.textContent;
+                    navigator.clipboard.writeText(codeText).then(() => {
+                        // 显示复制成功的提示
+                        const copyBtn = codeElement.closest('.code-block-wrapper').querySelector('.copy-btn');
+                        if (copyBtn) {
+                            const originalContent = copyBtn.innerHTML;
+                            copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                            copyBtn.style.backgroundColor = 'var(--primary-color)';
+                            copyBtn.style.color = 'white';
+                            
+                            // 2秒后恢复原状
+                            setTimeout(() => {
+                                copyBtn.innerHTML = originalContent;
+                                copyBtn.style.backgroundColor = '';
+                                copyBtn.style.color = '';
+                            }, 2000);
+                        }
+                    }).catch(err => {
+                        console.error('复制失败:', err);
+                    });
+                }
+            }
+            
+            document.addEventListener('DOMContentLoaded', () => {
+                // 初始化代码高亮
+                document.querySelectorAll('pre code').forEach(block => {
+                    hljs.highlightBlock(block);
+                });
+            });
+        </script>
+    </body>
+    </html>
+  

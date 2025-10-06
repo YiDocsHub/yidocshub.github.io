@@ -1,0 +1,175 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>about | YiDocs - 文档生成工具</title>
+        <meta name="description" content="一个轻量级、高效的静态文档生成工具，类似VuePress但更简单">
+        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- 代码高亮样式 -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github-dark.min.css">
+    </head>
+    <body>
+        <div class="container">
+            <!-- 侧边栏 -->
+            <aside class="sidebar" id="sidebar">
+                <div class="logo">
+                    <h1>YiDocs - 文档生成工具</h1>
+                    <p>一个轻量级、高效的静态文档生成工具，类似VuePress但更简单</p>
+                </div>
+                
+                <!-- 导航菜单 -->
+                <nav class="nav-menu">
+                    
+    <ul class="nav-list">
+      
+        <li class="nav-item">
+          <a href="/index.html" class="nav-link ">首页</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/index.html" class="nav-link ">指南</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/api/index.html" class="nav-link ">API</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/about" class="nav-link ">关于</a>
+        </li>
+        
+    </ul>
+  
+                </nav>
+                
+                <!-- 侧边栏 -->
+                <div class="sidebar-content">
+                    <nav class="sidebar-nav">
+                        
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- 主内容区域 -->
+            <main class="content" id="content">
+                <!-- 顶部导航 -->
+                <header class="navbar">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <!-- 面包屑导航 -->
+                    <div class="breadcrumb">
+                        <a href="/">首页</a><span class="breadcrumb-separator">/</span><span>guide\about</span>
+                    </div>
+                    
+                    <!-- 搜索框 -->
+                    
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索文档" id="search-input">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                </header>
+
+                <!-- 文章内容 -->
+                <article class="markdown-section">
+                    <h1 id="关于-yidocs">关于 YiDocs</h1>
+<h2 id="yidocs-是什么？">YiDocs 是什么？</h2>
+<p>YiDocs 是一个轻量级、高效的静态文档生成工具，专为技术文档网站设计。它的灵感来源于 VuePress，但更加简洁和易于使用，旨在提供一个简单而功能强大的解决方案，帮助开发者快速创建美观、响应式的文档网站。</p>
+<h2 id="设计理念">设计理念</h2>
+<p>YiDocs 的设计理念围绕着以下几个核心原则：</p>
+<h3 id="🎯-简单至上">🎯 简单至上</h3>
+<p>我们相信好的工具应该是简单易用的。YiDocs 提供了直观的 API 和配置选项，让你能够专注于内容创作，而不是复杂的配置和设置。</p>
+<h3 id="⚡-高效性能">⚡ 高效性能</h3>
+<p>YiDocs 采用轻量级架构设计，确保快速的构建速度和开发体验。即使是大型文档项目，也能保持流畅的性能。</p>
+<h3 id="📱-响应式设计">📱 响应式设计</h3>
+<p>在当今多设备的世界中，文档网站需要在各种屏幕尺寸上都能提供良好的体验。YiDocs 内置响应式设计，确保你的文档在桌面、平板和手机上都能完美展示。</p>
+<h3 id="🎨-美观界面">🎨 美观界面</h3>
+<p>我们精心设计了现代化的 UI，提供简洁、专业的文档阅读体验，让你的内容更加吸引人。</p>
+<h2 id="核心特性">核心特性</h2>
+<h3 id="📝-markdown-支持">📝 Markdown 支持</h3>
+<p>YiDocs 完全支持标准 Markdown 语法，让你能够使用熟悉的格式编写文档内容。</p>
+<h3 id="🚀-开发服务器">🚀 开发服务器</h3>
+<p>内置开发服务器，支持实时预览和热更新，大大提高开发效率。</p>
+<h3 id="🛠️-自定义配置">🛠️ 自定义配置</h3>
+<p>通过简单的配置文件，你可以自定义网站标题、描述、导航、侧边栏等元素，打造专属于你的文档网站。</p>
+<h3 id="📦-静态网站生成">📦 静态网站生成</h3>
+<p>YiDocs 可以将你的文档构建为纯静态 HTML 文件，方便部署到任何静态网站托管服务。</p>
+<h3 id="🔌-插件系统">🔌 插件系统</h3>
+<p>支持插件扩展，你可以根据需要添加额外的功能和定制化内容。</p>
+<h2 id="技术栈">技术栈</h2>
+<p>YiDocs 基于以下核心技术构建：</p>
+<ul>
+<li><strong>Node.js</strong> - 运行环境</li>
+<li><strong>Express</strong> - Web 服务器</li>
+<li><strong>Marked</strong> - Markdown 解析</li>
+<li><strong>fs-extra</strong> - 文件操作</li>
+<li><strong>chokidar</strong> - 文件监听</li>
+<li><strong>Commander</strong> - 命令行工具</li>
+</ul>
+<h2 id="为什么选择-yidocs？">为什么选择 YiDocs？</h2>
+<p>如果你正在寻找一个简单、高效的文档生成工具，YiDocs 可能是你的理想选择。相比于其他文档工具，YiDocs 的优势在于：</p>
+<ul>
+<li><strong>低学习曲线</strong> - 简单直观的配置和使用方式</li>
+<li><strong>轻量级</strong> - 核心代码简洁，依赖少</li>
+<li><strong>快速构建</strong> - 优化的构建流程，速度更快</li>
+<li><strong>易于定制</strong> - 灵活的配置选项，满足各种需求</li>
+</ul>
+<h2 id="开源与贡献">开源与贡献</h2>
+<p>YiDocs 是一个开源项目，欢迎社区贡献和反馈。如果你有任何想法、建议或发现问题，都可以提交 Issue 或 Pull Request。</p>
+<p>我们致力于不断改进 YiDocs，使其成为更好的文档生成工具。感谢你的支持！</p>
+<h2 id="许可协议">许可协议</h2>
+<p>YiDocs 采用 <a href="https://opensource.org/licenses/MIT">MIT 许可证</a>，允许你自由使用、修改和分发。</p>
+
+                </article>
+            </main>
+        </div>
+
+        <!-- 引入JavaScript -->
+        <script src="../js/script.js"></script>
+        <!-- 代码高亮脚本 -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+        <script>
+            // 复制代码功能
+            function copyCode(codeId) {
+                const codeElement = document.getElementById(codeId);
+                if (codeElement) {
+                    const codeText = codeElement.textContent;
+                    navigator.clipboard.writeText(codeText).then(() => {
+                        // 显示复制成功的提示
+                        const copyBtn = codeElement.closest('.code-block-wrapper').querySelector('.copy-btn');
+                        if (copyBtn) {
+                            const originalContent = copyBtn.innerHTML;
+                            copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                            copyBtn.style.backgroundColor = 'var(--primary-color)';
+                            copyBtn.style.color = 'white';
+                            
+                            // 2秒后恢复原状
+                            setTimeout(() => {
+                                copyBtn.innerHTML = originalContent;
+                                copyBtn.style.backgroundColor = '';
+                                copyBtn.style.color = '';
+                            }, 2000);
+                        }
+                    }).catch(err => {
+                        console.error('复制失败:', err);
+                    });
+                }
+            }
+            
+            document.addEventListener('DOMContentLoaded', () => {
+                // 初始化代码高亮
+                document.querySelectorAll('pre code').forEach(block => {
+                    hljs.highlightBlock(block);
+                });
+            });
+        </script>
+    </body>
+    </html>
+  

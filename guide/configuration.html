@@ -1,0 +1,443 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>configuration | YiDocs - 文档生成工具</title>
+        <meta name="description" content="一个轻量级、高效的静态文档生成工具，类似VuePress但更简单">
+        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- 代码高亮样式 -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github-dark.min.css">
+    </head>
+    <body>
+        <div class="container">
+            <!-- 侧边栏 -->
+            <aside class="sidebar" id="sidebar">
+                <div class="logo">
+                    <h1>YiDocs - 文档生成工具</h1>
+                    <p>一个轻量级、高效的静态文档生成工具，类似VuePress但更简单</p>
+                </div>
+                
+                <!-- 导航菜单 -->
+                <nav class="nav-menu">
+                    
+    <ul class="nav-list">
+      
+        <li class="nav-item">
+          <a href="/index.html" class="nav-link ">首页</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/index.html" class="nav-link ">指南</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/api/index.html" class="nav-link ">API</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/about" class="nav-link ">关于</a>
+        </li>
+        
+    </ul>
+  
+                </nav>
+                
+                <!-- 侧边栏 -->
+                <div class="sidebar-content">
+                    <nav class="sidebar-nav">
+                        
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- 主内容区域 -->
+            <main class="content" id="content">
+                <!-- 顶部导航 -->
+                <header class="navbar">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <!-- 面包屑导航 -->
+                    <div class="breadcrumb">
+                        <a href="/">首页</a><span class="breadcrumb-separator">/</span><span>guide\configuration</span>
+                    </div>
+                    
+                    <!-- 搜索框 -->
+                    
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索文档" id="search-input">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                </header>
+
+                <!-- 文章内容 -->
+                <article class="markdown-section">
+                    <h1 id="配置指南">配置指南</h1>
+<p>YiDocs 通过 <code>yidocs.config.js</code> 文件进行配置。本指南将详细介绍所有可用的配置选项。</p>
+<h2 id="基本配置">基本配置</h2>
+<p>以下是一个基本的 <code>yidocs.config.js</code> 配置示例：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-eneti8twi" class=" language-javascript">module.exports = {
+  // 网站标题
+  title: 'YiDocs 文档',
+  // 网站描述
+  description: '一个简单、高效的静态文档生成工具',
+  // 网站语言
+  language: 'zh-CN',
+  // 输出目录
+  outputDir: 'dist',
+  // 文档源目录
+  docsDir: 'docs',
+  // 静态资源目录
+  publicDir: 'public',
+  // 主题配置
+  themeConfig: {
+    // 导航栏配置
+    nav: [
+      { text: '首页', link: '/' },
+      { text: '指南', link: '/guide/' },
+      { text: 'API', link: '/api/' },
+      { text: '示例', link: '/examples/' },
+      { text: '关于', link: '/guide/about.md' }
+    ],
+    // 侧边栏配置
+    sidebar: {
+      '/guide/': [
+        {
+          title: '指南',
+          collapsable: false,
+          children: [
+            '',
+            'quickstart',
+            'configuration',
+            'about'
+          ]
+        }
+      ],
+      '/api/': [
+        {
+          title: 'API',
+          collapsable: false,
+          children: [
+            '',
+            'cli',
+            'api'
+          ]
+        }
+      ]
+    },
+    // 最后更新时间
+    lastUpdated: true,
+    // 编辑链接
+    editLinks: true,
+    // 编辑链接的文本
+    editLinkText: '在 GitHub 上编辑此页',
+    // GitHub 仓库链接
+    repo: 'https://github.com/yourusername/yidocs',
+    // 仓库分支
+    repoBranch: 'main',
+    // 文档源码目录
+    docsDir: 'docs'
+  },
+  // 开发服务器配置
+  devServer: {
+    // 端口号
+    port: 3000,
+    // 主机名
+    host: 'localhost',
+    // 是否自动打开浏览器
+    open: false,
+    // 是否启用热更新
+    hotReload: true
+  },
+  // 插件配置
+  plugins: [],
+  // Markdown 配置
+  markdown: {
+    // 是否启用代码块行号
+    lineNumbers: true,
+    // 是否启用代码复制功能
+    copyCode: true,
+    // 代码高亮主题
+    highlightTheme: 'atom-one-dark'
+  }
+}</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-eneti8twi')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="详细配置选项">详细配置选项</h2>
+<h3 id="基本选项">基本选项</h3>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>title</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>网站标题，显示在浏览器标签页和首页</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>网站描述，用于SEO</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td><code>string</code></td>
+<td><code>&#39;zh-CN&#39;</code></td>
+<td>网站语言</td>
+</tr>
+<tr>
+<td><code>outputDir</code></td>
+<td><code>string</code></td>
+<td><code>&#39;dist&#39;</code></td>
+<td>构建输出目录</td>
+</tr>
+<tr>
+<td><code>docsDir</code></td>
+<td><code>string</code></td>
+<td><code>&#39;docs&#39;</code></td>
+<td>文档源文件目录</td>
+</tr>
+<tr>
+<td><code>publicDir</code></td>
+<td><code>string</code></td>
+<td><code>&#39;public&#39;</code></td>
+<td>静态资源目录，构建时会直接复制到输出目录</td>
+</tr>
+</tbody></table>
+<h3 id="themeconfig-选项">themeConfig 选项</h3>
+<p><code>themeConfig</code> 用于配置网站的外观和功能。</p>
+<h4 id="导航栏配置-nav">导航栏配置 (nav)</h4>
+<p>导航栏配置是一个数组，每个元素包含 <code>text</code> 和 <code>link</code> 属性：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-1zy4yzogi" class=" language-javascript">nav: [
+  { text: '首页', link: '/' },
+  { text: '指南', link: '/guide/' },
+  // 下拉菜单配置
+  {
+    text: '更多',
+    items: [
+      { text: '示例', link: '/examples/' },
+      { text: '关于', link: '/guide/about.md' }
+    ]
+  }
+]</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-1zy4yzogi')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h4 id="侧边栏配置-sidebar">侧边栏配置 (sidebar)</h4>
+<p>侧边栏配置可以根据不同的路径设置不同的侧边栏：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-qfgeqre48" class=" language-javascript">sidebar: {
+  '/guide/': [
+    {
+      title: '指南',
+      collapsable: false,
+      children: [
+        '', // 对应 guide/index.md
+        'quickstart',
+        'configuration'
+      ]
+    }
+  ],
+  '/api/': [
+    '', // 对应 api/index.md
+    'cli',
+    'api'
+  ]
+}</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-qfgeqre48')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><p>也可以使用简单的数组形式：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-j508dzpdl" class=" language-javascript">sidebar: ['', 'quickstart', 'configuration']</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-j508dzpdl')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h4 id="其他主题配置">其他主题配置</h4>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>lastUpdated</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>是否显示最后更新时间</td>
+</tr>
+<tr>
+<td><code>editLinks</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>是否显示编辑链接</td>
+</tr>
+<tr>
+<td><code>editLinkText</code></td>
+<td><code>string</code></td>
+<td><code>&#39;编辑&#39;</code></td>
+<td>编辑链接的文本</td>
+</tr>
+<tr>
+<td><code>repo</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>GitHub 仓库链接</td>
+</tr>
+<tr>
+<td><code>repoBranch</code></td>
+<td><code>string</code></td>
+<td><code>&#39;main&#39;</code></td>
+<td>仓库分支</td>
+</tr>
+</tbody></table>
+<h3 id="devserver-选项">devServer 选项</h3>
+<p><code>devServer</code> 用于配置开发服务器。</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>port</code></td>
+<td><code>number</code></td>
+<td><code>3000</code></td>
+<td>开发服务器端口号</td>
+</tr>
+<tr>
+<td><code>host</code></td>
+<td><code>string</code></td>
+<td><code>&#39;localhost&#39;</code></td>
+<td>开发服务器主机名</td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>是否自动打开浏览器</td>
+</tr>
+<tr>
+<td><code>hotReload</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>是否启用热更新</td>
+</tr>
+</tbody></table>
+<h3 id="markdown-选项">markdown 选项</h3>
+<p><code>markdown</code> 用于配置 Markdown 解析器。</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>lineNumbers</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>是否启用代码块行号</td>
+</tr>
+<tr>
+<td><code>copyCode</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>是否启用代码复制功能</td>
+</tr>
+<tr>
+<td><code>highlightTheme</code></td>
+<td><code>string</code></td>
+<td><code>&#39;atom-one-dark&#39;</code></td>
+<td>代码高亮主题</td>
+</tr>
+</tbody></table>
+<h2 id="自定义配置文件路径">自定义配置文件路径</h2>
+<p>默认情况下，YiDocs 会在项目根目录下查找 <code>yidocs.config.js</code> 文件。如果你想使用其他路径，可以通过 CLI 参数指定：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-7xln2w248" class=" language-bash">yidocs dev --config ./custom.config.js
+yidocs build --config ./custom.config.js</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-7xln2w248')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="最佳实践">最佳实践</h2>
+<ol>
+<li>保持配置简洁明了</li>
+<li>使用版本控制系统管理配置文件</li>
+<li>根据项目需求调整主题配置</li>
+<li>利用插件扩展 YiDocs 功能</li>
+</ol>
+<h2 id="示例配置">示例配置</h2>
+<p>查看 <a href="https://github.com/yourusername/yidocs/blob/main/examples/config.js">示例配置</a> 了解更多配置示例。</p>
+
+                </article>
+            </main>
+        </div>
+
+        <!-- 引入JavaScript -->
+        <script src="../js/script.js"></script>
+        <!-- 代码高亮脚本 -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+        <script>
+            // 复制代码功能
+            function copyCode(codeId) {
+                const codeElement = document.getElementById(codeId);
+                if (codeElement) {
+                    const codeText = codeElement.textContent;
+                    navigator.clipboard.writeText(codeText).then(() => {
+                        // 显示复制成功的提示
+                        const copyBtn = codeElement.closest('.code-block-wrapper').querySelector('.copy-btn');
+                        if (copyBtn) {
+                            const originalContent = copyBtn.innerHTML;
+                            copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                            copyBtn.style.backgroundColor = 'var(--primary-color)';
+                            copyBtn.style.color = 'white';
+                            
+                            // 2秒后恢复原状
+                            setTimeout(() => {
+                                copyBtn.innerHTML = originalContent;
+                                copyBtn.style.backgroundColor = '';
+                                copyBtn.style.color = '';
+                            }, 2000);
+                        }
+                    }).catch(err => {
+                        console.error('复制失败:', err);
+                    });
+                }
+            }
+            
+            document.addEventListener('DOMContentLoaded', () => {
+                // 初始化代码高亮
+                document.querySelectorAll('pre code').forEach(block => {
+                    hljs.highlightBlock(block);
+                });
+            });
+        </script>
+    </body>
+    </html>
+  

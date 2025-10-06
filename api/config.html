@@ -1,0 +1,1004 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>config | YiDocs - 文档生成工具</title>
+        <meta name="description" content="一个轻量级、高效的静态文档生成工具，类似VuePress但更简单">
+        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- 代码高亮样式 -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github-dark.min.css">
+    </head>
+    <body>
+        <div class="container">
+            <!-- 侧边栏 -->
+            <aside class="sidebar" id="sidebar">
+                <div class="logo">
+                    <h1>YiDocs - 文档生成工具</h1>
+                    <p>一个轻量级、高效的静态文档生成工具，类似VuePress但更简单</p>
+                </div>
+                
+                <!-- 导航菜单 -->
+                <nav class="nav-menu">
+                    
+    <ul class="nav-list">
+      
+        <li class="nav-item">
+          <a href="/index.html" class="nav-link ">首页</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/index.html" class="nav-link ">指南</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/api/index.html" class="nav-link ">API</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/about" class="nav-link ">关于</a>
+        </li>
+        
+    </ul>
+  
+                </nav>
+                
+                <!-- 侧边栏 -->
+                <div class="sidebar-content">
+                    <nav class="sidebar-nav">
+                        
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- 主内容区域 -->
+            <main class="content" id="content">
+                <!-- 顶部导航 -->
+                <header class="navbar">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <!-- 面包屑导航 -->
+                    <div class="breadcrumb">
+                        <a href="/">首页</a><span class="breadcrumb-separator">/</span><span>api\config</span>
+                    </div>
+                    
+                    <!-- 搜索框 -->
+                    
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索文档" id="search-input">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                </header>
+
+                <!-- 文章内容 -->
+                <article class="markdown-section">
+                    <h1 id="配置参考">配置参考</h1>
+<p>YiDocs 通过 <code>yidocs.config.js</code> 文件进行配置。本章节将详细介绍所有可用的配置选项和参数。</p>
+<h2 id="配置文件结构">配置文件结构</h2>
+<p><code>yidocs.config.js</code> 是一个Node.js模块，导出一个配置对象：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-clndfxbim" class=" language-javascript">module.exports = {
+  // 基本配置
+  title: 'YiDocs 文档',
+  description: '一个简单、高效的静态文档生成工具',
+  
+  // 主题配置
+  themeConfig: {
+    // 导航栏配置
+    nav: [
+      { text: '首页', link: '/' },
+      { text: '指南', link: '/guide/' },
+      { text: 'API', link: '/api/' }
+    ],
+    
+    // 侧边栏配置
+    sidebar: {
+      '/guide/': [
+        '',
+        'quickstart',
+        'configuration'
+      ],
+      '/api/': [
+        '',
+        'core',
+        'plugins'
+      ]
+    }
+  },
+  
+  // 开发服务器配置
+  devServer: {
+    port: 3000,
+    host: 'localhost'
+  },
+  
+  // Markdown配置
+  markdown: {
+    lineNumbers: true
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-clndfxbim')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="基本配置选项">基本配置选项</h2>
+<h3 id="title">title</h3>
+<ul>
+<li><strong>类型</strong>: <code>string</code></li>
+<li><strong>默认值</strong>: <code>&#39;&#39;</code></li>
+<li><strong>描述</strong>: 网站标题，显示在浏览器标签页和首页。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-7ujhq1m5l" class=" language-javascript">module.exports = {
+  title: '我的文档网站'
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-7ujhq1m5l')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="description">description</h3>
+<ul>
+<li><strong>类型</strong>: <code>string</code></li>
+<li><strong>默认值</strong>: <code>&#39;&#39;</code></li>
+<li><strong>描述</strong>: 网站描述，用于SEO和网站元数据。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-d29sne0z2" class=" language-javascript">module.exports = {
+  description: '这是一个使用YiDocs创建的文档网站'
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-d29sne0z2')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="language">language</h3>
+<ul>
+<li><strong>类型</strong>: <code>string</code></li>
+<li><strong>默认值</strong>: <code>&#39;zh-CN&#39;</code></li>
+<li><strong>描述</strong>: 网站语言，用于HTML的lang属性。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-eactgkm1t" class=" language-javascript">module.exports = {
+  language: 'en-US'
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-eactgkm1t')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="outputdir">outputDir</h3>
+<ul>
+<li><strong>类型</strong>: <code>string</code></li>
+<li><strong>默认值</strong>: <code>&#39;dist&#39;</code></li>
+<li><strong>描述</strong>: 构建输出目录。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-tuu9idici" class=" language-javascript">module.exports = {
+  outputDir: 'build'
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-tuu9idici')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="docsdir">docsDir</h3>
+<ul>
+<li><strong>类型</strong>: <code>string</code></li>
+<li><strong>默认值</strong>: <code>&#39;docs&#39;</code></li>
+<li><strong>描述</strong>: 文档源文件目录。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-zwuv9n7pw" class=" language-javascript">module.exports = {
+  docsDir: 'documentation'
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-zwuv9n7pw')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="publicdir">publicDir</h3>
+<ul>
+<li><strong>类型</strong>: <code>string</code></li>
+<li><strong>默认值</strong>: <code>&#39;public&#39;</code></li>
+<li><strong>描述</strong>: 静态资源目录，构建时会直接复制到输出目录。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-h2mo33h5p" class=" language-javascript">module.exports = {
+  publicDir: 'static'
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-h2mo33h5p')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="themedir">themeDir</h3>
+<ul>
+<li><strong>类型</strong>: <code>string</code></li>
+<li><strong>默认值</strong>: <code>undefined</code></li>
+<li><strong>描述</strong>: 自定义主题目录路径。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-2byd8iljs" class=" language-javascript">module.exports = {
+  themeDir: './my-theme'
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-2byd8iljs')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="base">base</h3>
+<ul>
+<li><strong>类型</strong>: <code>string</code></li>
+<li><strong>默认值</strong>: <code>&#39;/&#39;</code></li>
+<li><strong>描述</strong>: 站点的基础路径，用于部署到子路径的情况。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-26bi5tzuq" class=" language-javascript">// 例如，部署到 https://example.com/docs/
+module.exports = {
+  base: '/docs/'
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-26bi5tzuq')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="head">head</h3>
+<ul>
+<li><strong>类型</strong>: <code>Array&lt;Array&lt;string&gt;&gt;</code></li>
+<li><strong>默认值</strong>: <code>[]</code></li>
+<li><strong>描述</strong>: 注入到HTML头部的标签。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-6cxbv7qya" class=" language-javascript">module.exports = {
+  head: [
+    // 添加meta标签
+    ['meta', { name: 'keywords', content: 'YiDocs,文档,静态网站' }],
+    ['meta', { name: 'author', content: 'Your Name' }],
+    
+    // 添加CSS文件
+    ['link', { rel: 'stylesheet', href: '/css/custom.css' }],
+    
+    // 添加JavaScript文件
+    ['script', { src: '/js/custom.js' }]
+  ]
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-6cxbv7qya')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="themeconfig-配置">themeConfig 配置</h2>
+<p><code>themeConfig</code> 用于配置网站的主题和界面元素。</p>
+<h3 id="nav">nav</h3>
+<ul>
+<li><strong>类型</strong>: <code>Array&lt;Object&gt;</code></li>
+<li><strong>默认值</strong>: <code>[]</code></li>
+<li><strong>描述</strong>: 导航栏配置。</li>
+</ul>
+<p>每个导航项可以包含以下属性：</p>
+<ul>
+<li><code>text</code>: <code>string</code> - 导航文本</li>
+<li><code>link</code>: <code>string</code> - 导航链接</li>
+<li><code>items</code>: <code>Array&lt;Object&gt;</code> - 下拉菜单配置（可选）</li>
+<li><code>target</code>: <code>string</code> - 链接打开方式（可选，如 <code>&#39;_blank&#39;</code>）</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-qonpqvuk7" class=" language-javascript">module.exports = {
+  themeConfig: {
+    nav: [
+      { text: '首页', link: '/' },
+      { 
+        text: '指南', 
+        link: '/guide/',
+        items: [
+          { text: '快速开始', link: '/guide/quickstart.md' },
+          { text: '配置指南', link: '/guide/configuration.md' }
+        ]
+      },
+      { text: 'GitHub', link: 'https://github.com', target: '_blank' }
+    ]
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-qonpqvuk7')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="sidebar">sidebar</h3>
+<ul>
+<li><strong>类型</strong>: <code>Object|Array|&#39;auto&#39;</code></li>
+<li><strong>默认值</strong>: <code>{}</code></li>
+<li><strong>描述</strong>: 侧边栏配置。</li>
+</ul>
+<h4 id="数组形式">数组形式</h4>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-m2vdp3utn" class=" language-javascript">module.exports = {
+  themeConfig: {
+    sidebar: [
+      '', // 对应 index.md
+      'quickstart',
+      'configuration'
+    ]
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-m2vdp3utn')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h4 id="对象形式（多侧边栏）">对象形式（多侧边栏）</h4>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-uhchf0178" class=" language-javascript">module.exports = {
+  themeConfig: {
+    sidebar: {
+      '/guide/': [
+        '',
+        'quickstart',
+        'configuration'
+      ],
+      '/api/': [
+        '',
+        'core',
+        'plugins'
+      ]
+    }
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-uhchf0178')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h4 id="分组形式">分组形式</h4>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-z2im7d1sn" class=" language-javascript">module.exports = {
+  themeConfig: {
+    sidebar: [
+      {
+        title: '入门',
+        collapsable: false,
+        children: [
+          '',
+          'quickstart'
+        ]
+      },
+      {
+        title: '高级',
+        collapsable: true,
+        children: [
+          'configuration',
+          'customization'
+        ]
+      }
+    ]
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-z2im7d1sn')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="lastupdated">lastUpdated</h3>
+<ul>
+<li><strong>类型</strong>: <code>boolean|string</code></li>
+<li><strong>默认值</strong>: <code>false</code></li>
+<li><strong>描述</strong>: 是否显示最后更新时间，也可以指定日期格式字符串。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-wrz3k5e8g" class=" language-javascript">module.exports = {
+  themeConfig: {
+    lastUpdated: true,
+    // 或者指定日期格式
+    // lastUpdated: 'YYYY-MM-DD HH:mm:ss'
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-wrz3k5e8g')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="lastupdatedtext">lastUpdatedText</h3>
+<ul>
+<li><strong>类型</strong>: <code>string</code></li>
+<li><strong>默认值</strong>: <code>&#39;最后更新时间&#39;</code></li>
+<li><strong>描述</strong>: 最后更新时间的文本。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-5vhizbxmc" class=" language-javascript">module.exports = {
+  themeConfig: {
+    lastUpdated: true,
+    lastUpdatedText: 'Updated at'
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-5vhizbxmc')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="editlinks">editLinks</h3>
+<ul>
+<li><strong>类型</strong>: <code>boolean</code></li>
+<li><strong>默认值</strong>: <code>false</code></li>
+<li><strong>描述</strong>: 是否显示编辑链接。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-p5e4bra36" class=" language-javascript">module.exports = {
+  themeConfig: {
+    editLinks: true
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-p5e4bra36')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="editlinktext">editLinkText</h3>
+<ul>
+<li><strong>类型</strong>: <code>string</code></li>
+<li><strong>默认值</strong>: <code>&#39;编辑&#39;</code></li>
+<li><strong>描述</strong>: 编辑链接的文本。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-3ct8ayccd" class=" language-javascript">module.exports = {
+  themeConfig: {
+    editLinks: true,
+    editLinkText: 'Edit this page'
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-3ct8ayccd')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="repo">repo</h3>
+<ul>
+<li><strong>类型</strong>: <code>string</code></li>
+<li><strong>默认值</strong>: <code>&#39;&#39;</code></li>
+<li><strong>描述</strong>: GitHub 仓库链接。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-an7cq69x4" class=" language-javascript">module.exports = {
+  themeConfig: {
+    repo: 'https://github.com/yourusername/yidocs'
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-an7cq69x4')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="repobranch">repoBranch</h3>
+<ul>
+<li><strong>类型</strong>: <code>string</code></li>
+<li><strong>默认值</strong>: <code>&#39;main&#39;</code></li>
+<li><strong>描述</strong>: GitHub 仓库分支。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-7xxw1opyd" class=" language-javascript">module.exports = {
+  themeConfig: {
+    repo: 'https://github.com/yourusername/yidocs',
+    repoBranch: 'master'
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-7xxw1opyd')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="docsbranch">docsBranch</h3>
+<ul>
+<li><strong>类型</strong>: <code>string</code></li>
+<li><strong>默认值</strong>: 与 <code>repoBranch</code> 相同</li>
+<li><strong>描述</strong>: 文档所在的仓库分支。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-rq8k3fj2h" class=" language-javascript">module.exports = {
+  themeConfig: {
+    repo: 'https://github.com/yourusername/yidocs',
+    docsBranch: 'docs'
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-rq8k3fj2h')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="docsdir-1">docsDir</h3>
+<ul>
+<li><strong>类型</strong>: <code>string</code></li>
+<li><strong>默认值</strong>: 与顶层 <code>docsDir</code> 相同</li>
+<li><strong>描述</strong>: 文档在仓库中的目录。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-vm7gdeynh" class=" language-javascript">module.exports = {
+  themeConfig: {
+    repo: 'https://github.com/yourusername/yidocs',
+    docsDir: 'docs'
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-vm7gdeynh')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="logo">logo</h3>
+<ul>
+<li><strong>类型</strong>: <code>string</code></li>
+<li><strong>默认值</strong>: <code>&#39;&#39;</code></li>
+<li><strong>描述</strong>: 网站Logo路径。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-8mnmbb38z" class=" language-javascript">module.exports = {
+  themeConfig: {
+    logo: '/images/logo.png'
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-8mnmbb38z')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="search">search</h3>
+<ul>
+<li><strong>类型</strong>: <code>boolean</code></li>
+<li><strong>默认值</strong>: <code>true</code></li>
+<li><strong>描述</strong>: 是否启用搜索功能。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-fsajfbdfr" class=" language-javascript">module.exports = {
+  themeConfig: {
+    search: true
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-fsajfbdfr')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="searchmaxsuggestions">searchMaxSuggestions</h3>
+<ul>
+<li><strong>类型</strong>: <code>number</code></li>
+<li><strong>默认值</strong>: <code>10</code></li>
+<li><strong>描述</strong>: 搜索结果的最大数量。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-9ra938450" class=" language-javascript">module.exports = {
+  themeConfig: {
+    searchMaxSuggestions: 15
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-9ra938450')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="devserver-配置">devServer 配置</h2>
+<p><code>devServer</code> 用于配置开发服务器。</p>
+<h3 id="port">port</h3>
+<ul>
+<li><strong>类型</strong>: <code>number</code></li>
+<li><strong>默认值</strong>: <code>3000</code></li>
+<li><strong>描述</strong>: 开发服务器端口号。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-99qy52qwx" class=" language-javascript">module.exports = {
+  devServer: {
+    port: 8080
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-99qy52qwx')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="host">host</h3>
+<ul>
+<li><strong>类型</strong>: <code>string</code></li>
+<li><strong>默认值</strong>: <code>&#39;localhost&#39;</code></li>
+<li><strong>描述</strong>: 开发服务器主机名。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-k7m7abos6" class=" language-javascript">module.exports = {
+  devServer: {
+    host: '0.0.0.0'
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-k7m7abos6')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="open">open</h3>
+<ul>
+<li><strong>类型</strong>: <code>boolean</code></li>
+<li><strong>默认值</strong>: <code>false</code></li>
+<li><strong>描述</strong>: 是否自动打开浏览器。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-rgwmit73n" class=" language-javascript">module.exports = {
+  devServer: {
+    open: true
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-rgwmit73n')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="hotreload">hotReload</h3>
+<ul>
+<li><strong>类型</strong>: <code>boolean</code></li>
+<li><strong>默认值</strong>: <code>true</code></li>
+<li><strong>描述</strong>: 是否启用热更新。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-q0syqurhs" class=" language-javascript">module.exports = {
+  devServer: {
+    hotReload: true
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-q0syqurhs')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="proxy">proxy</h3>
+<ul>
+<li><strong>类型</strong>: <code>Object</code></li>
+<li><strong>默认值</strong>: <code>{}</code></li>
+<li><strong>描述</strong>: 代理配置，用于转发请求到后端服务器。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-n8zu8ftmf" class=" language-javascript">module.exports = {
+  devServer: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+        pathRewrite: {
+          '^/api': ''
+        }
+      }
+    }
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-n8zu8ftmf')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="markdown-配置">markdown 配置</h2>
+<p><code>markdown</code> 用于配置 Markdown 解析器。</p>
+<h3 id="linenumbers">lineNumbers</h3>
+<ul>
+<li><strong>类型</strong>: <code>boolean</code></li>
+<li><strong>默认值</strong>: <code>true</code></li>
+<li><strong>描述</strong>: 是否显示代码块行号。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-h8uezj8tw" class=" language-javascript">module.exports = {
+  markdown: {
+    lineNumbers: true
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-h8uezj8tw')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="copycode">copyCode</h3>
+<ul>
+<li><strong>类型</strong>: <code>boolean</code></li>
+<li><strong>默认值</strong>: <code>true</code></li>
+<li><strong>描述</strong>: 是否添加代码复制功能。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-id7lzfvnn" class=" language-javascript">module.exports = {
+  markdown: {
+    copyCode: true
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-id7lzfvnn')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="highlighttheme">highlightTheme</h3>
+<ul>
+<li><strong>类型</strong>: <code>string</code></li>
+<li><strong>默认值</strong>: <code>&#39;atom-one-dark&#39;</code></li>
+<li><strong>描述</strong>: 代码高亮主题。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-pbut57y1r" class=" language-javascript">module.exports = {
+  markdown: {
+    highlightTheme: 'github'
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-pbut57y1r')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="anchorlevel">anchorLevel</h3>
+<ul>
+<li><strong>类型</strong>: <code>number</code></li>
+<li><strong>默认值</strong>: <code>2</code></li>
+<li><strong>描述</strong>: 为几级标题生成锚点链接。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-4b2o3viub" class=" language-javascript">module.exports = {
+  markdown: {
+    anchorLevel: 3
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-4b2o3viub')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="plugins">plugins</h3>
+<ul>
+<li><strong>类型</strong>: <code>Array</code></li>
+<li><strong>默认值</strong>: <code>[]</code></li>
+<li><strong>描述</strong>: Markdown解析器的插件。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-week0y70z" class=" language-javascript">module.exports = {
+  markdown: {
+    plugins: [
+      // 示例：添加emoji支持
+      require('marked-emoji')
+    ]
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-week0y70z')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="plugins-配置">plugins 配置</h2>
+<p><code>plugins</code> 用于配置YiDocs的插件。</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-6bfrtgta6" class=" language-javascript">module.exports = {
+  plugins: [
+    // 基本用法
+    require('yidocs-plugin-example'),
+    
+    // 带选项的用法
+    [require('yidocs-plugin-example'), {
+      option1: 'value1',
+      option2: 'value2'
+    }],
+    
+    // 使用本地插件
+    require('./my-plugin')
+  ]
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-6bfrtgta6')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="高级配置">高级配置</h2>
+<h3 id="permalinks">permalinks</h3>
+<ul>
+<li><strong>类型</strong>: <code>string|Function</code></li>
+<li><strong>默认值</strong>: <code>&#39;:year/:month/:day/:slug&#39;</code></li>
+<li><strong>描述</strong>: 永久链接格式。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-2rfpx34cr" class=" language-javascript">module.exports = {
+  permalinks: ':category/:slug'
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-2rfpx34cr')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="ignorefiles">ignoreFiles</h3>
+<ul>
+<li><strong>类型</strong>: <code>Array&lt;string|RegExp&gt;</code></li>
+<li><strong>默认值</strong>: <code>[]</code></li>
+<li><strong>描述</strong>: 构建时忽略的文件。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-1ghkkbzr8" class=" language-javascript">module.exports = {
+  ignoreFiles: [
+    '**/_*.md', // 忽略以下划线开头的文件
+    '**/private/**' // 忽略private目录下的文件
+  ]
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-1ghkkbzr8')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="extendpagedata">extendPageData</h3>
+<ul>
+<li><strong>类型</strong>: <code>Function</code></li>
+<li><strong>默认值</strong>: <code>undefined</code></li>
+<li><strong>描述</strong>: 扩展页面数据。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-3lce2e3j4" class=" language-javascript">module.exports = {
+  extendPageData(page) {
+    // 添加自定义属性
+    page.customProperty = 'custom value';
+    
+    // 根据文件路径设置分类
+    const path = page.path;
+    if (path.includes('/guide/')) {
+      page.category = 'guide';
+    } else if (path.includes('/api/')) {
+      page.category = 'api';
+    }
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-3lce2e3j4')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="clientappenhancefiles">clientAppEnhanceFiles</h3>
+<ul>
+<li><strong>类型</strong>: <code>Array&lt;string&gt;</code></li>
+<li><strong>默认值</strong>: <code>[]</code></li>
+<li><strong>描述</strong>: 客户端增强文件路径。</li>
+</ul>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-puk7k0qx5" class=" language-javascript">module.exports = {
+  clientAppEnhanceFiles: [
+    './custom-enhance.js'
+  ]
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-puk7k0qx5')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="配置继承">配置继承</h2>
+<p>您可以创建一个基础配置文件，然后在不同环境中继承和覆盖它：</p>
+<h3 id="baseconfigjs">base.config.js</h3>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-k2zq8sal9" class=" language-javascript">module.exports = {
+  title: 'YiDocs 文档',
+  description: '一个简单、高效的静态文档生成工具',
+  themeConfig: {
+    nav: [
+      { text: '首页', link: '/' },
+      { text: '指南', link: '/guide/' },
+      { text: 'API', link: '/api/' }
+    ]
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-k2zq8sal9')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="yidocsconfigjs">yidocs.config.js</h3>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-pelw7we8g" class=" language-javascript">const baseConfig = require('./base.config');
+
+module.exports = {
+  ...baseConfig,
+  // 覆盖基础配置
+  devServer: {
+    port: 3000,
+    host: 'localhost'
+  }
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-pelw7we8g')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="环境特定配置">环境特定配置</h2>
+<p>您可以根据环境变量创建不同的配置：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-4k6elqp6p" class=" language-javascript">const env = process.env.NODE_ENV || 'development';
+
+const baseConfig = {
+  title: 'YiDocs 文档',
+  description: '一个简单、高效的静态文档生成工具'
+};
+
+const envConfig = {
+  development: {
+    devServer: {
+      port: 3000,
+      host: 'localhost',
+      open: true
+    },
+    markdown: {
+      lineNumbers: true
+    }
+  },
+  production: {
+    outputDir: 'dist',
+    markdown: {
+      lineNumbers: true,
+      copyCode: true
+    }
+  }
+};
+
+module.exports = {
+  ...baseConfig,
+  ...envConfig[env]
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-4k6elqp6p')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="配置验证">配置验证</h2>
+<p>YiDocs 会在启动时验证配置文件的有效性。如果配置有问题，会输出错误信息并退出。</p>
+<p>您也可以使用 YiDocs 提供的配置验证工具手动验证配置：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-wadm642oh" class=" language-javascript">const yidocs = require('yidocs');
+const config = require('./yidocs.config.js');
+
+try {
+  const validatedConfig = yidocs.validateConfig(config);
+  console.log('配置验证成功！');
+} catch (error) {
+  console.error('配置验证失败:', error.message);
+}</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-wadm642oh')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="默认配置">默认配置</h2>
+<p>以下是 YiDocs 的默认配置：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-wlj4lzm85" class=" language-javascript">{
+  title: '',
+  description: '',
+  language: 'zh-CN',
+  outputDir: 'dist',
+  docsDir: 'docs',
+  publicDir: 'public',
+  themeDir: undefined,
+  base: '/',
+  head: [],
+  themeConfig: {
+    nav: [],
+    sidebar: {},
+    lastUpdated: false,
+    lastUpdatedText: '最后更新时间',
+    editLinks: false,
+    editLinkText: '编辑',
+    repo: '',
+    repoBranch: 'main',
+    docsDir: 'docs',
+    logo: '',
+    search: true,
+    searchMaxSuggestions: 10
+  },
+  devServer: {
+    port: 3000,
+    host: 'localhost',
+    open: false,
+    hotReload: true,
+    proxy: {}
+  },
+  markdown: {
+    lineNumbers: true,
+    copyCode: true,
+    highlightTheme: 'atom-one-dark',
+    anchorLevel: 2,
+    plugins: []
+  },
+  plugins: [],
+  permalinks: ':year/:month/:day/:slug',
+  ignoreFiles: [],
+  extendPageData: undefined,
+  clientAppEnhanceFiles: []
+}</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-wlj4lzm85')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="最佳实践">最佳实践</h2>
+<ol>
+<li><strong>模块化配置</strong> - 将配置拆分为多个文件，便于管理和维护</li>
+<li><strong>环境特定配置</strong> - 根据不同环境创建不同的配置</li>
+<li><strong>注释</strong> - 为复杂配置添加注释，便于理解和维护</li>
+<li><strong>版本控制</strong> - 将配置文件纳入版本控制</li>
+<li><strong>备份</strong> - 定期备份配置文件</li>
+<li><strong>验证</strong> - 定期验证配置的有效性</li>
+</ol>
+<h2 id="常见问题">常见问题</h2>
+<h3 id="问题：配置不生效">问题：配置不生效</h3>
+<p>如果配置不生效，请检查：</p>
+<ol>
+<li>配置文件是否存在于正确的位置</li>
+<li>配置文件名称是否为 <code>yidocs.config.js</code></li>
+<li>配置语法是否正确</li>
+<li>配置选项是否正确</li>
+</ol>
+<h3 id="问题：配置冲突">问题：配置冲突</h3>
+<p>如果不同配置选项之间存在冲突，可以：</p>
+<ol>
+<li>检查配置文档，了解不同选项之间的关系</li>
+<li>简化配置，移除不必要的选项</li>
+<li>分步骤添加配置，找出冲突的根源</li>
+</ol>
+<h3 id="问题：配置文件过大">问题：配置文件过大</h3>
+<p>如果配置文件变得过大，可以：</p>
+<ol>
+<li>将配置拆分为多个文件</li>
+<li>使用配置继承</li>
+<li>移除不必要的注释和空行</li>
+<li>使用环境变量替代硬编码的值</li>
+</ol>
+
+                </article>
+            </main>
+        </div>
+
+        <!-- 引入JavaScript -->
+        <script src="../js/script.js"></script>
+        <!-- 代码高亮脚本 -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+        <script>
+            // 复制代码功能
+            function copyCode(codeId) {
+                const codeElement = document.getElementById(codeId);
+                if (codeElement) {
+                    const codeText = codeElement.textContent;
+                    navigator.clipboard.writeText(codeText).then(() => {
+                        // 显示复制成功的提示
+                        const copyBtn = codeElement.closest('.code-block-wrapper').querySelector('.copy-btn');
+                        if (copyBtn) {
+                            const originalContent = copyBtn.innerHTML;
+                            copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                            copyBtn.style.backgroundColor = 'var(--primary-color)';
+                            copyBtn.style.color = 'white';
+                            
+                            // 2秒后恢复原状
+                            setTimeout(() => {
+                                copyBtn.innerHTML = originalContent;
+                                copyBtn.style.backgroundColor = '';
+                                copyBtn.style.color = '';
+                            }, 2000);
+                        }
+                    }).catch(err => {
+                        console.error('复制失败:', err);
+                    });
+                }
+            }
+            
+            document.addEventListener('DOMContentLoaded', () => {
+                // 初始化代码高亮
+                document.querySelectorAll('pre code').forEach(block => {
+                    hljs.highlightBlock(block);
+                });
+            });
+        </script>
+    </body>
+    </html>
+  

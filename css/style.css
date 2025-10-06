@@ -1,0 +1,435 @@
+/* YiDocs样式文件 */
+:root {
+  --primary-color: #3eaf7c;
+  --primary-color-dark: #35495e;
+  --text-color: #2c3e50;
+  --text-color-secondary: #64748b;
+  --bg-color: #ffffff;
+  --bg-color-secondary: #f8fafc;
+  --border-color: #e2e8f0;
+  --sidebar-width: 280px;
+  --header-height: 60px;
+  --code-bg-color: #f1f5f9;
+  --code-color: #e11d48;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 全局样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* 容器布局 */
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* 侧边栏样式 */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--bg-color-secondary);
+  border-right: 1px solid var(--border-color);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+  z-index: 1000;
+  padding: 1.5rem 0;
+}
+
+/* Logo样式 */
+.logo {
+  padding: 0 1.5rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1.5rem;
+}
+
+.logo h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.logo p {
+  font-size: 0.875rem;
+  color: var(--text-color-secondary);
+}
+
+/* 导航菜单 */
+.nav-menu {
+  padding: 0 1.5rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1.5rem;
+}
+
+.nav-list {
+  list-style: none;
+}
+
+.nav-item {
+  margin-bottom: 0.25rem;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  color: var(--text-color);
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  background-color: rgba(62, 175, 124, 0.1);
+  color: var(--primary-color);
+}
+
+/* 侧边栏内容 */
+.sidebar-content {
+  padding: 0 1.5rem;
+}
+
+.sidebar-group {
+  margin-bottom: 1.5rem;
+}
+
+.sidebar-group-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-color-secondary);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  padding: 0 0.75rem;
+}
+
+.sidebar-list {
+  list-style: none;
+}
+
+.sidebar-item {
+  margin-bottom: 0.25rem;
+}
+
+.sidebar-link {
+  display: block;
+  padding: 0.4rem 0.75rem;
+  color: var(--text-color);
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background-color: rgba(62, 175, 124, 0.1);
+  color: var(--primary-color);
+}
+
+.sidebar-link.active {
+  background-color: rgba(62, 175, 124, 0.1);
+  color: var(--primary-color);
+  font-weight: 500;
+}
+
+/* 主内容区域 */
+.content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  transition: margin-left 0.3s ease;
+}
+
+/* 顶部导航栏 */
+.navbar {
+  height: var(--header-height);
+  background-color: var(--bg-color);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  box-shadow: var(--shadow);
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-color);
+  cursor: pointer;
+  display: none;
+}
+
+/* 面包屑导航 */
+.breadcrumb {
+  font-size: 0.875rem;
+  color: var(--text-color-secondary);
+}
+
+/* 面包屑导航中的链接 */
+.breadcrumb a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* 面包屑分隔符 */
+.breadcrumb span {
+  margin: 0 0.5rem;
+  color: var(--text-color-secondary);
+}
+
+/* 搜索框 */
+.search-box {
+  position: relative;
+  max-width: 300px;
+  width: 100%;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.search-box input:focus {
+  border-color: var(--primary-color);
+}
+
+.search-btn {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-color-secondary);
+  cursor: pointer;
+}
+
+/* 文章内容区域 */
+.markdown-section {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.markdown-section h1 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary-color-dark);
+  font-weight: 600;
+}
+
+.markdown-section h2 {
+  font-size: 1.5rem;
+  margin: 2rem 0 1rem;
+  color: var(--primary-color-dark);
+  font-weight: 600;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.markdown-section h3 {
+  font-size: 1.25rem;
+  margin: 1.5rem 0 1rem;
+  color: var(--primary-color-dark);
+  font-weight: 600;
+}
+
+.markdown-section p {
+  margin-bottom: 1rem;
+}
+
+.markdown-section ul,
+.markdown-section ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.markdown-section li {
+  margin-bottom: 0.5rem;
+}
+
+.markdown-section a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.markdown-section a:hover {
+  text-decoration: underline;
+}
+
+/* 代码块 */
+.markdown-section pre {
+  background-color: var(--code-bg-color);
+  border-radius: 4px;
+  padding: 1rem;
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+/* 代码块包装器 */
+.code-block-wrapper {
+  position: relative;
+  margin: 1rem 0;
+}
+
+/* 复制按钮 */
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-color-secondary);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.copy-btn:hover {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.markdown-section code {
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 0.875rem;
+  background-color: var(--code-bg-color);
+  padding: 0.2rem 0.4rem;
+  border-radius: 3px;
+  color: var(--code-color);
+}
+
+.markdown-section pre code {
+  padding: 0;
+  background-color: transparent;
+}
+
+/* 表格样式 */
+.markdown-section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.markdown-section th,
+.markdown-section td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.markdown-section th {
+  background-color: var(--bg-color-secondary);
+  font-weight: 600;
+}
+
+.markdown-section tr:hover {
+  background-color: var(--bg-color-secondary);
+}
+
+/* 引用样式 */
+.markdown-section blockquote {
+  border-left: 4px solid var(--primary-color);
+  padding: 0 1rem;
+  margin: 1rem 0;
+  color: var(--text-color-secondary);
+}
+
+/* 图片样式 */
+.markdown-section img {
+  max-width: 100%;
+  height: auto;
+  margin: 1rem 0;
+  border-radius: 4px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  :root {
+    --sidebar-width: 250px;
+  }
+  
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .sidebar.active {
+    transform: translateX(0);
+  }
+  
+  .content {
+    margin-left: 0;
+  }
+  
+  .menu-toggle {
+    display: block;
+  }
+  
+  .search-box {
+    display: none;
+  }
+}
+
+/* 滚动条样式 */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: var(--bg-color-secondary);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: var(--text-color-secondary);
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.markdown-section {
+  animation: fadeIn 0.5s ease;
+}

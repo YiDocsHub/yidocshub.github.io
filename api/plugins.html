@@ -1,0 +1,642 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>plugins | YiDocs - 文档生成工具</title>
+        <meta name="description" content="一个轻量级、高效的静态文档生成工具，类似VuePress但更简单">
+        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- 代码高亮样式 -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github-dark.min.css">
+    </head>
+    <body>
+        <div class="container">
+            <!-- 侧边栏 -->
+            <aside class="sidebar" id="sidebar">
+                <div class="logo">
+                    <h1>YiDocs - 文档生成工具</h1>
+                    <p>一个轻量级、高效的静态文档生成工具，类似VuePress但更简单</p>
+                </div>
+                
+                <!-- 导航菜单 -->
+                <nav class="nav-menu">
+                    
+    <ul class="nav-list">
+      
+        <li class="nav-item">
+          <a href="/index.html" class="nav-link ">首页</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/index.html" class="nav-link ">指南</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/api/index.html" class="nav-link ">API</a>
+        </li>
+        
+        <li class="nav-item">
+          <a href="/guide/about" class="nav-link ">关于</a>
+        </li>
+        
+    </ul>
+  
+                </nav>
+                
+                <!-- 侧边栏 -->
+                <div class="sidebar-content">
+                    <nav class="sidebar-nav">
+                        
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- 主内容区域 -->
+            <main class="content" id="content">
+                <!-- 顶部导航 -->
+                <header class="navbar">
+                    <button class="menu-toggle" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <!-- 面包屑导航 -->
+                    <div class="breadcrumb">
+                        <a href="/">首页</a><span class="breadcrumb-separator">/</span><span>api\plugins</span>
+                    </div>
+                    
+                    <!-- 搜索框 -->
+                    
+                    <div class="search-box">
+                        <input type="text" placeholder="搜索文档" id="search-input">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    
+                </header>
+
+                <!-- 文章内容 -->
+                <article class="markdown-section">
+                    <h1 id="插件系统">插件系统</h1>
+<p>YiDocs 提供了强大的插件系统，让您可以扩展和定制YiDocs的功能。本章节将详细介绍插件系统的使用方法和开发指南。</p>
+<h2 id="什么是插件？">什么是插件？</h2>
+<p>插件是一种扩展YiDocs功能的方式，它可以：</p>
+<ul>
+<li>在文档构建过程中执行自定义操作</li>
+<li>扩展Markdown语法</li>
+<li>添加自定义页面和路由</li>
+<li>修改生成的HTML内容</li>
+<li>集成第三方工具和服务</li>
+</ul>
+<h2 id="使用插件">使用插件</h2>
+<h3 id="安装插件">安装插件</h3>
+<p>YiDocs的插件可以是npm包，也可以是本地文件。要使用npm包插件，首先需要安装：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-vywkx7o0t" class=" language-bash">npm install yidocs-plugin-example --save-dev</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-vywkx7o0t')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="配置插件">配置插件</h3>
+<p>在 <code>yidocs.config.js</code> 中配置插件：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-ejq6crzvj" class=" language-javascript">module.exports = {
+  // ...其他配置
+  plugins: [
+    // 基本用法
+    require('yidocs-plugin-example'),
+    
+    // 带选项的用法
+    [require('yidocs-plugin-example'), {
+      option1: 'value1',
+      option2: 'value2'
+    }],
+    
+    // 使用本地插件
+    require('./my-plugin')
+  ]
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-ejq6crzvj')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="内置插件">内置插件</h2>
+<p>YiDocs 包含一些内置插件，您可以直接在配置中启用它们：</p>
+<h3 id="代码高亮插件">代码高亮插件</h3>
+<p>提供代码语法高亮功能。</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-j3dbr2054" class=" language-javascript">module.exports = {
+  // ...其他配置
+  plugins: [
+    [require('yidocs/lib/plugins/highlight'), {
+      // 配置选项
+      theme: 'atom-one-dark'
+    }]
+  ]
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-j3dbr2054')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="搜索插件">搜索插件</h3>
+<p>添加文档搜索功能。</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-khj3yhq1f" class=" language-javascript">module.exports = {
+  // ...其他配置
+  plugins: [
+    [require('yidocs/lib/plugins/search'), {
+      // 配置选项
+      maxAge: 86400000, // 搜索索引缓存时间（毫秒）
+      paths: ['/guide/', '/api/'] // 搜索范围
+    }]
+  ]
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-khj3yhq1f')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="图片缩放插件">图片缩放插件</h3>
+<p>提供图片缩放功能。</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-6bgdq19hn" class=" language-javascript">module.exports = {
+  // ...其他配置
+  plugins: [
+    require('yidocs/lib/plugins/zoom-image')
+  ]
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-6bgdq19hn')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="开发插件">开发插件</h2>
+<h3 id="插件结构">插件结构</h3>
+<p>一个YiDocs插件是一个Node.js模块，它导出一个函数，该函数接收YiDocs实例和插件选项作为参数：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-aq4nejxw5" class=" language-javascript">module.exports = (yidocs, options = {}) => {
+  // 插件逻辑
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-aq4nejxw5')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="生命周期钩子">生命周期钩子</h3>
+<p>YiDocs 提供了一系列生命周期钩子，插件可以在不同的阶段执行自定义操作：</p>
+<table>
+<thead>
+<tr>
+<th>钩子名称</th>
+<th>描述</th>
+<th>参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>beforeInit</code></td>
+<td>初始化前执行</td>
+<td><code>config</code></td>
+</tr>
+<tr>
+<td><code>afterInit</code></td>
+<td>初始化后执行</td>
+<td><code>yidocs</code></td>
+</tr>
+<tr>
+<td><code>beforeBuild</code></td>
+<td>构建前执行</td>
+<td><code>config</code></td>
+</tr>
+<tr>
+<td><code>afterBuild</code></td>
+<td>构建后执行</td>
+<td><code>outputDir</code></td>
+</tr>
+<tr>
+<td><code>beforeRender</code></td>
+<td>页面渲染前执行</td>
+<td><code>page</code></td>
+</tr>
+<tr>
+<td><code>afterRender</code></td>
+<td>页面渲染后执行</td>
+<td><code>html, page</code></td>
+</tr>
+<tr>
+<td><code>beforeServerStart</code></td>
+<td>服务器启动前执行</td>
+<td><code>app, config</code></td>
+</tr>
+<tr>
+<td><code>afterServerStart</code></td>
+<td>服务器启动后执行</td>
+<td><code>server, config</code></td>
+</tr>
+</tbody></table>
+<h3 id="注册钩子">注册钩子</h3>
+<p>插件可以通过 <code>yidocs.hooks</code> 对象注册生命周期钩子：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-hpmh98mx5" class=" language-javascript">module.exports = (yidocs, options = {}) => {
+  // 在构建前执行
+  yidocs.hooks.beforeBuild.tap('MyPlugin', (config) => {
+    console.log('构建即将开始');
+    // 可以修改配置
+    return config;
+  });
+
+  // 在页面渲染前执行
+  yidocs.hooks.beforeRender.tap('MyPlugin', (page) => {
+    console.log(`正在渲染页面: ${page.path}`);
+    // 可以修改页面数据
+    return page;
+  });
+
+  // 在页面渲染后执行
+  yidocs.hooks.afterRender.tap('MyPlugin', (html, page) => {
+    console.log(`页面渲染完成: ${page.path}`);
+    // 可以修改HTML内容
+    return html;
+  });
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-hpmh98mx5')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="示例插件">示例插件</h3>
+<p>以下是几个示例插件，展示如何使用插件系统扩展YiDocs的功能。</p>
+<h4 id="示例1：自定义页面标题插件">示例1：自定义页面标题插件</h4>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-fwtukk3ne" class=" language-javascript">module.exports = (yidocs, options = {}) => {
+  const prefix = options.prefix || '';
+  const suffix = options.suffix || '';
+  
+  yidocs.hooks.afterRender.tap('CustomTitlePlugin', (html, page) => {
+    // 自定义页面标题
+    return html.replace(
+      /<title>(.*?)<\/title>/,
+      `<title>${prefix}$1${suffix}</title>`
+    );
+  });
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-fwtukk3ne')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h4 id="示例2：添加版权信息插件">示例2：添加版权信息插件</h4>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-qcaxwme6p" class=" language-javascript">module.exports = (yidocs, options = {}) => {
+  const year = new Date().getFullYear();
+  const author = options.author || 'Unknown';
+  const license = options.license || 'All rights reserved';
+  
+  const copyright = `<div class="copyright">
+    © ${year} ${author}. ${license}
+  </div>`;
+  
+  yidocs.hooks.afterRender.tap('CopyrightPlugin', (html) => {
+    // 在页脚添加版权信息
+    return html.replace(
+      /<\/footer>/,
+      `${copyright}</footer>`
+    );
+  });
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-qcaxwme6p')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h4 id="示例3：自定义路由插件">示例3：自定义路由插件</h4>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-2cpc6np6z" class=" language-javascript">module.exports = (yidocs, options = {}) => {
+  yidocs.hooks.beforeServerStart.tap('CustomRoutePlugin', (app) => {
+    // 添加自定义路由
+    app.get('/custom-route', (req, res) => {
+      res.send('这是一个自定义路由');
+    });
+    
+    // 添加API路由
+    app.get('/api/data', (req, res) => {
+      res.json({
+        message: '这是API数据',
+        timestamp: Date.now()
+      });
+    });
+  });
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-2cpc6np6z')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="高级插件开发">高级插件开发</h2>
+<h3 id="扩展markdown语法">扩展Markdown语法</h3>
+<p>YiDocs 使用 <code>marked</code> 作为Markdown解析器，您可以通过插件扩展Markdown语法：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-k2u1tex74" class=" language-javascript">module.exports = (yidocs, options = {}) => {
+  yidocs.hooks.beforeInit.tap('MarkdownExtensionPlugin', (config) => {
+    // 获取marked实例
+    const marked = yidocs.marked;
+    
+    // 添加自定义渲染器
+    const renderer = new marked.Renderer();
+    
+    // 自定义标题渲染
+    const originalHeading = renderer.heading;
+    renderer.heading = function(text, level, raw, slugger) {
+      const html = originalHeading.call(this, text, level, raw, slugger);
+      // 添加锚点链接
+      return html.replace(
+        /<h(\d) id="(.*?)">/,
+        '<h$1 id="$2"><a href="#$2" class="header-anchor">#</a>'
+      );
+    };
+    
+    // 自定义代码块渲染
+    const originalCode = renderer.code;
+    renderer.code = function(code, language, escaped) {
+      const html = originalCode.call(this, code, language, escaped);
+      // 添加复制按钮
+      if (language) {
+        return `<div class="code-block">
+          <div class="code-header">
+            <span class="language">${language}</span>
+            <button class="copy-button">复制</button>
+          </div>
+          ${html}
+        </div>`;
+      }
+      return html;
+    };
+    
+    // 更新marked配置
+    config.markdown = config.markdown || {};
+    config.markdown.renderer = renderer;
+    
+    return config;
+  });
+  
+  // 添加必要的CSS和JavaScript
+  yidocs.hooks.afterRender.tap('MarkdownExtensionPlugin', (html) => {
+    // 添加CSS
+    const css = `<style>
+      .header-anchor {
+        opacity: 0;
+        margin-left: 8px;
+        text-decoration: none;
+        color: #999;
+      }
+      h1:hover .header-anchor,
+      h2:hover .header-anchor,
+      h3:hover .header-anchor,
+      h4:hover .header-anchor,
+      h5:hover .header-anchor,
+      h6:hover .header-anchor {
+        opacity: 1;
+      }
+      .code-block {
+        position: relative;
+      }
+      .code-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 4px 8px;
+        background-color: #f5f5f5;
+        border-top-left-radius: 4px;
+        border-top-right-radius: 4px;
+        font-size: 12px;
+      }
+      .language {
+        color: #666;
+      }
+      .copy-button {
+        background: none;
+        border: none;
+        color: #666;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      .copy-button:hover {
+        color: #333;
+      }
+    </style>`;
+    
+    // 添加JavaScript
+    const js = `<script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // 复制按钮功能
+        document.querySelectorAll('.copy-button').forEach(button => {
+          button.addEventListener('click', function() {
+            const codeBlock = this.closest('.code-block');
+            const code = codeBlock.querySelector('code').textContent;
+            
+            navigator.clipboard.writeText(code).then(() => {
+              const originalText = this.textContent;
+              this.textContent = '已复制';
+              setTimeout(() => {
+                this.textContent = originalText;
+              }, 2000);
+            });
+          });
+        });
+      });
+    </script>`;
+    
+    // 插入到HTML中
+    return html.replace('</head>', `${css}</head>`).replace('</body>', `${js}</body>`);
+  });
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-k2u1tex74')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h3 id="添加自定义组件">添加自定义组件</h3>
+<p>您可以通过插件添加自定义Vue或React组件：</p>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-i9va90kem" class=" language-javascript">module.exports = (yidocs, options = {}) => {
+  yidocs.hooks.afterRender.tap('CustomComponentPlugin', (html) => {
+    // 添加自定义组件的JavaScript
+    const componentJs = `<script>
+      // 简单的标签组件
+      function createBadge(text, type = 'default') {
+        const badge = document.createElement('span');
+        badge.className = 'badge badge-' + type;
+        badge.textContent = text;
+        return badge;
+      }
+      
+      // 替换Markdown中的特殊标记为自定义组件
+      document.addEventListener('DOMContentLoaded', function() {
+        const regex = /\[badge:(.*?)(?::(.*?))?\]/g;
+        
+        document.querySelectorAll('.page-content p, .page-content li').forEach(element => {
+          let text = element.textContent;
+          if (regex.test(text)) {
+            const html = text.replace(regex, (match, text, type) => {
+              return `<span class="badge badge-${type || 'default'}">${text}</span>`;
+            });
+            element.innerHTML = html;
+          }
+        });
+      });
+    </script>`;
+    
+    // 添加组件的CSS
+    const componentCss = `<style>
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 500;
+        margin: 0 4px;
+      }
+      .badge-default {
+        background-color: #e0e0e0;
+        color: #333;
+      }
+      .badge-primary {
+        background-color: #2196f3;
+        color: white;
+      }
+      .badge-success {
+        background-color: #4caf50;
+        color: white;
+      }
+      .badge-warning {
+        background-color: #ff9800;
+        color: white;
+      }
+      .badge-danger {
+        background-color: #f44336;
+        color: white;
+      }
+    </style>`;
+    
+    // 插入到HTML中
+    return html.replace('</head>', `${componentCss}</head>`).replace('</body>', `${componentJs}</body>`);
+  });
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-i9va90kem')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="插件测试">插件测试</h2>
+<p>开发插件后，您可以使用以下方法测试插件：</p>
+<ol>
+<li>在本地项目中创建插件文件</li>
+<li>在 <code>yidocs.config.js</code> 中通过相对路径引用插件</li>
+<li>运行 <code>yidocs dev</code> 或 <code>yidocs build</code> 命令测试插件功能</li>
+</ol>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-r6tapyoo8" class=" language-javascript">module.exports = {
+  // ...其他配置
+  plugins: [
+    require('./my-plugin'),
+    [require('./my-plugin-with-options'), {
+      // 测试选项
+    }]
+  ]
+};</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-r6tapyoo8')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="发布插件">发布插件</h2>
+<p>如果您开发的插件对其他人也有用，可以将其发布为npm包：</p>
+<ol>
+<li>创建 <code>package.json</code> 文件</li>
+</ol>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-tzez4occ2" class=" language-json">{
+  "name": "yidocs-plugin-example",
+  "version": "1.0.0",
+  "description": "YiDocs插件示例",
+  "main": "index.js",
+  "keywords": [
+    "yidocs",
+    "yidocs-plugin"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-tzez4occ2')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><ol start="2">
+<li><p>创建插件主文件 <code>index.js</code></p>
+</li>
+<li><p>发布到npm</p>
+</li>
+</ol>
+<div class="code-block-wrapper">
+    <pre class="code-block"><code id="code-dsmv1degv" class=" language-bash">npm publish</code></pre>
+    <button class="copy-btn" onclick="copyCode('code-dsmv1degv')" title="复制代码">
+      <i class="fas fa-copy"></i>
+    </button>
+  </div><h2 id="最佳实践">最佳实践</h2>
+<ol>
+<li><strong>命名约定</strong> - npm包插件名称建议使用 <code>yidocs-plugin-</code> 前缀</li>
+<li><strong>文档</strong> - 为插件编写清晰的文档，说明其功能和配置选项</li>
+<li><strong>错误处理</strong> - 添加适当的错误处理，确保插件在各种情况下都能正常工作</li>
+<li><strong>测试</strong> - 为插件编写测试用例，确保其稳定性</li>
+<li><strong>性能</strong> - 优化插件性能，避免不必要的操作</li>
+<li><strong>兼容性</strong> - 考虑与不同版本YiDocs的兼容性</li>
+</ol>
+<h2 id="常见问题">常见问题</h2>
+<h3 id="问题：插件不生效">问题：插件不生效</h3>
+<p>如果插件不生效，请检查：</p>
+<ol>
+<li>插件是否正确安装</li>
+<li>插件是否在 <code>yidocs.config.js</code> 中正确配置</li>
+<li>插件代码是否有语法错误</li>
+<li>插件是否注册了正确的生命周期钩子</li>
+</ol>
+<h3 id="问题：插件与其他插件冲突">问题：插件与其他插件冲突</h3>
+<p>如果插件与其他插件冲突，可以尝试：</p>
+<ol>
+<li>调整插件的加载顺序</li>
+<li>检查是否存在相同功能的插件</li>
+<li>修改插件代码，使其更加兼容其他插件</li>
+</ol>
+<h3 id="问题：插件导致性能问题">问题：插件导致性能问题</h3>
+<p>如果插件导致性能问题，可以尝试：</p>
+<ol>
+<li>优化插件代码，减少不必要的操作</li>
+<li>在适当的生命周期钩子中执行操作</li>
+<li>避免在渲染阶段执行耗时操作</li>
+</ol>
+<h2 id="示例插件库">示例插件库</h2>
+<p>查看 <a href="https://github.com/yourusername/yidocs-plugins">示例插件库</a> 了解更多插件示例和最佳实践。</p>
+
+                </article>
+            </main>
+        </div>
+
+        <!-- 引入JavaScript -->
+        <script src="../js/script.js"></script>
+        <!-- 代码高亮脚本 -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+        <script>
+            // 复制代码功能
+            function copyCode(codeId) {
+                const codeElement = document.getElementById(codeId);
+                if (codeElement) {
+                    const codeText = codeElement.textContent;
+                    navigator.clipboard.writeText(codeText).then(() => {
+                        // 显示复制成功的提示
+                        const copyBtn = codeElement.closest('.code-block-wrapper').querySelector('.copy-btn');
+                        if (copyBtn) {
+                            const originalContent = copyBtn.innerHTML;
+                            copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                            copyBtn.style.backgroundColor = 'var(--primary-color)';
+                            copyBtn.style.color = 'white';
+                            
+                            // 2秒后恢复原状
+                            setTimeout(() => {
+                                copyBtn.innerHTML = originalContent;
+                                copyBtn.style.backgroundColor = '';
+                                copyBtn.style.color = '';
+                            }, 2000);
+                        }
+                    }).catch(err => {
+                        console.error('复制失败:', err);
+                    });
+                }
+            }
+            
+            document.addEventListener('DOMContentLoaded', () => {
+                // 初始化代码高亮
+                document.querySelectorAll('pre code').forEach(block => {
+                    hljs.highlightBlock(block);
+                });
+            });
+        </script>
+    </body>
+    </html>
+  
